@@ -5,13 +5,13 @@ import { SectionDivider } from "@/components/section-divider";
 
 export const DE_POSTS = [
   {
-    slug: "bim-in-der-elektroplanung",
-    title: "BIM in der Elektroplanung (HOAI LPH 1–8)",
+    slug: "pv-anlage-alter-zaehlerschrank-bestandsgebaeude",
+    title: "PV-Anlage am Bestandsgebäude: Wann der alte Zählerschrank zum Kostentreiber wird",
     date: "17. Dezember 2026",
-    category: "Leitfaden",
+    category: "Praxis",
     excerpt:
-      "Was ein koordiniertes Revit-Modell in der Elektroplanung leistet: Ablauf über die HOAI-Leistungsphasen 1 bis 8, Kollisionsprüfung vor der Baustelle, DIN 18015 und VDE — und welche Fehler sich so vermeiden lassen.",
-    img: "/uploads/blog-ghid.jpg",
+      "PV, Speicher und Wallbox machen aus dem alten Zählerschrank Dauerbetrieb. Dann endet der Bestandsschutz, und es gelten VDE-AR-N 4100 und die TAB — nicht der Stand von damals. Woran Sie den Umbau erkennen, bevor der Vertrag zu ist.",
+    img: "/uploads/pv-wallbox-schema.jpg",
     readMin: 8,
   },
   {

@@ -5,13 +5,13 @@ import { SectionDivider } from "@/components/section-divider";
 
 const POSTS = [
   {
-    slug: "proiectare-instalatii-electrice-in-bim",
-    title: "Proiectare instalații electrice în BIM (Revit)",
+    slug: "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
+    title: "Panouri fotovoltaice pe o clădire existentă: când devine tabloul electric vechi o cheltuială neprevăzută",
     date: "17 decembrie 2026",
-    category: "Ghid",
+    category: "Practică",
     excerpt:
-      "Ce înseamnă un proiect electric făcut în Revit: model 3D coordonat, verificarea coliziunilor înainte de șantier, NP-I7 și PE 132, atestat ANRE A și B — și greșelile care se opresc din model, nu din spargere.",
-    img: "/uploads/blog-ghid.jpg",
+      "Panourile sunt în ofertă, tabloul nu l-a deschis nimeni. La dosarul de prosumator contează puterea din ATR, branșamentul, locul din tablou și buletinul PRAM. Ce se verifică înainte de avans, ca racordarea să nu se blocheze.",
+    img: "/uploads/pv-wallbox-schema.jpg",
   },
   {
     slug: "avantajele-colaborarii-cu-un-proiectant-local",
