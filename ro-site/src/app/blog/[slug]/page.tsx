@@ -17,14 +17,141 @@ interface Post {
   slug: string;
   title: string;
   date: string;
+  /** Dată ISO pentru JSON-LD Article și Open Graph. Doar când este cunoscută. */
+  dateISO?: string;
   category: string;
   excerpt: string;
   img: string;
   readMin: number;
   blocks: Block[];
+  /** FAQ vizibil, emis și ca FAQPage pentru motoarele de răspuns. */
+  faqs?: { q: string; a: string }[];
 }
 
 const POSTS: Post[] = [
+  {
+    slug: "proiectare-instalatii-electrice-in-bim",
+    title: "Proiectare instalații electrice în BIM (Revit)",
+    date: "17 decembrie 2026",
+    dateISO: "2026-12-17",
+    category: "Ghid",
+    excerpt:
+      "Ce înseamnă un proiect electric făcut în Revit: model 3D coordonat, verificarea coliziunilor înainte de șantier, NP-I7 și PE 132, atestat ANRE A și B — și greșelile care se opresc din model, nu din spargere.",
+    img: "/uploads/blog-ghid.jpg",
+    readMin: 8,
+    faqs: [
+      {
+        q: "Ce înseamnă, concret, un proiect electric în BIM?",
+        a: "Un proiect electric în BIM este un model 3D în Revit al instalației — iluminat, prize, trasee, tablouri și branșament — legat de modelul clădirii. Planșele se extrag din acest model, ca să nu existe un adevăr în PDF și altul pe șantier.",
+      },
+      {
+        q: "La ce ajută verificarea digitală a coliziunilor?",
+        a: "Verificarea digitală a coliziunilor arată unde traseele electrice se intersectează cu structura, ventilația, sanitarele sau cu zona de acces a tabloului, înainte de montaj. Nu înlocuiește dimensionarea și nu ține loc de verificator atestat.",
+      },
+      {
+        q: "Ce normative și ce atestat contează în România?",
+        a: "Instalația clădirii se proiectează după NP-I7. Branșamentul și rețelele de distribuție, când fac parte din proiect, urmează PE 132. Proiectantul are nevoie de atestat ANRE tip A. Execuția se face cu atestat ANRE tip B.",
+      },
+      {
+        q: "Ce greșeală de șantier nu rezolvă modelul 3D singur?",
+        a: "Un model neactualizat. Dacă modificările din execuție nu se întorc în Revit, la recepție planșele descriu altă instalație decât cea montată. BIM ajută doar cât timp modelul rămâne documentul după care se lucrează.",
+      },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Pentru un beneficiar, un arhitect sau un dezvoltator, „proiect în BIM” nu înseamnă o imagine 3D făcută la final, ca să arate bine în prezentare. Înseamnă un model în Revit în care instalația electrică stă în aceeași clădire cu arhitectura, structura și celelalte instalații, și poate fi verificată înainte să înceapă șantierul.",
+      },
+      { t: "h2", text: "Ce stă, de fapt, în modelul electric" },
+      {
+        t: "p",
+        text: "Iluminatul, prizele și circuitele, traseele de cabluri, tablourile, branșamentul, împământarea și, unde proiectul o cere, protecția la trăsnet. Planurile, schemele și secțiunile ies din model. Nu dintr-un set paralel de desene care se actualizează când apucă cineva.",
+      },
+      {
+        t: "p",
+        text: "Diferența se vede la predare. Executantul primește același conținut pe care l-au văzut arhitectul și verificatorul, nu o variantă redesenată între timp.",
+      },
+      { t: "h2", text: "Verificarea coliziunilor, înainte de montaj" },
+      {
+        t: "p",
+        text: "Verificarea digitală pune traseele electrice peste arhitectură, structură, ventilație și sanitare. Conflictele care apar des: un pat de cabluri care taie o grindă sau un canal de ventilație, un tablou fără zonă de acces și un gol de tavan în care nu încap toate instalațiile desenate în plan.",
+      },
+      {
+        t: "p",
+        text: "Pe șantier, conflictul se rezolvă cu oprire, spargere și lucrare suplimentară. În model, se rezolvă cât timp mutarea unui traseu încă nu costă materiale deja montate.",
+      },
+      {
+        t: "callout",
+        text: "La Mayer E-Concept modelele BIM sunt coordonate și trec prin verificarea digitală a coliziunilor. Verificarea arată conflictul. Unde se mută traseul și ce cedează celălalt instalator rămâne o decizie de proiectare.",
+      },
+      { t: "h2", text: "Cum crește modelul odată cu fazele din România" },
+      {
+        t: "p",
+        text: "Modelul nu înlocuiește fazele cerute la autorizare. Trebuie să crească odată cu ele, altfel BIM rămâne un fișier paralel cu documentația depusă.",
+      },
+      {
+        t: "ul",
+        items: [
+          "SF: se fixează puterea, tipul de consumatori și principiul de alimentare. În faza asta modelul, dacă există, este un concept, nu un proiect de execuție.",
+          "DTAC: documentația pentru autorizare trebuie să fie aceeași clădire cu arhitectura depusă. Un model comun reduce planșele care nu coincid cu arhitectura.",
+          "Avize, inclusiv ale operatorului de distribuție: branșamentul și punctul de delimitare se stabilesc pe datele reale ale amplasamentului, nu pe un plan generic.",
+          "PT și detalii de execuție: trasee, circuite, tablouri și detalii, cu coliziunile deja curățate, ca executantul să nu le descopere în șapă sau în tavanul închis.",
+          "Asistență pe șantier: ce se schimbă în teren se întoarce în model. Altfel dosarul de la recepție descrie altă instalație decât cea montată.",
+        ],
+      },
+      { t: "h2", text: "NP-I7, PE 132 și atestatele ANRE" },
+      {
+        t: "p",
+        text: "Instalațiile electrice ale clădirii se proiectează și se execută după NP-I7. Branșamentul și rețelele de distribuție, acolo unde proiectul le cuprinde, urmează PE 132. Un model corect geometric, dar dimensionat în afara acestor normative, nu trece de verificator și nu este bun de execuție.",
+      },
+      {
+        t: "p",
+        text: "Proiectarea o face un proiectant cu atestat ANRE tip A. Execuția instalațiilor, inclusiv a sistemelor fotovoltaice și a stațiilor de încărcare, o facem în Sibiu și împrejurimi cu atestat ANRE tip B. Firma este certificată ISO 9001:2015. Atestatul confirmă dreptul de a proiecta sau de a executa. Certificarea ISO confirmă că lucrăm după un sistem de calitate documentat. Cele două nu se înlocuiesc.",
+      },
+      { t: "h2", text: "Greșeli care ajung pe șantier" },
+      {
+        t: "ul",
+        items: [
+          "Modelul se face la final, din planșe 2D deja predate. Coliziunile sunt deja în deviz.",
+          "Traseele sunt linii, fără lățime reală și fără cotă de montaj. Verificarea spune că este liber, patul de cabluri nu încape.",
+          "Arhitectura s-a modificat, modelul electric a rămas pe varianta veche.",
+          "Tabloul este desenat într-un loc în care ușa, un perete sau circulația nu lasă zona de acces cerută de NP-I7.",
+          "Modificările de pe șantier rămân într-o poză. La recepție, planșele nu mai corespund cu ce este în perete.",
+          "Branșamentul se stabilește târziu, după ce traseele interioare sunt deja închise.",
+        ],
+      },
+      { t: "h2", text: "Ce să ceri când angajezi proiectarea" },
+      {
+        t: "p",
+        text: "Cere model nativ în Revit, nu un export făcut o singură dată, la predare. Stabilește cine ține modelul de coordonare, cât de des se rulează verificarea de coliziuni și ce faze sunt în contract: DTAC, PT cu detalii de execuție, asistență pe șantier. Cantitățile trebuie să iasă din aceeași documentație cu care se execută.",
+      },
+      {
+        t: "p",
+        text: "Mayer E-Concept, SC Mayer E-Concept SRL, cu sediul în Sibiu, proiectează instalații electrice în BIM pentru proiecte din România și din Germania. În Sibiu executăm instalațiile, sistemele fotovoltaice și wallbox-urile, cu atestat ANRE A și B. Consultanța inițială este fără obligații.",
+      },
+      { t: "h2", text: "Întrebări frecvente" },
+      { t: "h3", text: "Ce înseamnă, concret, un proiect electric în BIM?" },
+      {
+        t: "p",
+        text: "Un proiect electric în BIM este un model 3D în Revit al instalației — iluminat, prize, trasee, tablouri și branșament — legat de modelul clădirii. Planșele se extrag din acest model, ca să nu existe un adevăr în PDF și altul pe șantier.",
+      },
+      { t: "h3", text: "La ce ajută verificarea digitală a coliziunilor?" },
+      {
+        t: "p",
+        text: "Verificarea digitală a coliziunilor arată unde traseele electrice se intersectează cu structura, ventilația, sanitarele sau cu zona de acces a tabloului, înainte de montaj. Nu înlocuiește dimensionarea și nu ține loc de verificator atestat.",
+      },
+      { t: "h3", text: "Ce normative și ce atestat contează în România?" },
+      {
+        t: "p",
+        text: "Instalația clădirii se proiectează după NP-I7. Branșamentul și rețelele de distribuție, când fac parte din proiect, urmează PE 132. Proiectantul are nevoie de atestat ANRE tip A. Execuția se face cu atestat ANRE tip B.",
+      },
+      { t: "h3", text: "Ce greșeală de șantier nu rezolvă modelul 3D singur?" },
+      {
+        t: "p",
+        text: "Un model neactualizat. Dacă modificările din execuție nu se întorc în Revit, la recepție planșele descriu altă instalație decât cea montată. BIM ajută doar cât timp modelul rămâne documentul după care se lucrează.",
+      },
+    ],
+  },
   {
     slug: "proiectare-instalatii-electrice",
     title: "Proiectare instalații electrice — Ce trebuie să știi?",
@@ -264,6 +391,7 @@ export async function generateMetadata({
       type: "article",
       locale: "ro_RO",
       siteName: "Mayer E-Concept",
+      ...(post.dateISO ? { publishedTime: post.dateISO } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -285,7 +413,7 @@ export default async function BlogPostPage({
 
   const related = POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
-  const articleLd = {
+  const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
@@ -295,12 +423,31 @@ export default async function BlogPostPage({
     publisher: { "@type": "Organization", name: "Mayer E-Concept" },
     url: `${SITE_URL}/blog/${post.slug}`,
   };
+  if (post.dateISO) {
+    articleLd.datePublished = post.dateISO;
+    articleLd.dateModified = post.dateISO;
+  }
+
+  const jsonLd = post.faqs?.length
+    ? [
+        articleLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : articleLd;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader />
       <main>

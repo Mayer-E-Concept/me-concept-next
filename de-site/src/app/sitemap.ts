@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const DE_BLOG_SLUGS = [
+  "bim-in-der-elektroplanung",
   "elektroplanung-was-sie-wissen-muessen",
   "vorteile-lokaler-elektroingenieur",
   "richtigen-elektroingenieur-finden",

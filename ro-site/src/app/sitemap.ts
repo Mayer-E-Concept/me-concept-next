@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const RO_BLOG_SLUGS = [
+  "proiectare-instalatii-electrice-in-bim",
   "proiectare-instalatii-electrice",
   "avantajele-colaborarii-cu-un-proiectant-local",
   "cum-sa-gasesti-un-proiectant-de-instalatii-electrice-potrivit",

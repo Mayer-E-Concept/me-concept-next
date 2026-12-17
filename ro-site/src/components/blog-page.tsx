@@ -5,6 +5,15 @@ import { SectionDivider } from "@/components/section-divider";
 
 const POSTS = [
   {
+    slug: "proiectare-instalatii-electrice-in-bim",
+    title: "Proiectare instalații electrice în BIM (Revit)",
+    date: "17 decembrie 2026",
+    category: "Ghid",
+    excerpt:
+      "Ce înseamnă un proiect electric făcut în Revit: model 3D coordonat, verificarea coliziunilor înainte de șantier, NP-I7 și PE 132, atestat ANRE A și B — și greșelile care se opresc din model, nu din spargere.",
+    img: "/uploads/blog-ghid.jpg",
+  },
+  {
     slug: "avantajele-colaborarii-cu-un-proiectant-local",
     title: "Avantajele colaborării cu un proiectant local",
     date: "9 decembrie 2024",

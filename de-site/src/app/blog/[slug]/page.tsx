@@ -17,14 +17,156 @@ interface Post {
   slug: string;
   title: string;
   date: string;
+  /** ISO-Datum für Article-JSON-LD und Open Graph. Nur gesetzt, wenn bekannt. */
+  dateISO?: string;
   category: string;
   excerpt: string;
   img: string;
   readMin: number;
   blocks: Block[];
+  /** Sichtbare FAQ, zusätzlich als FAQPage für Answer Engines. */
+  faqs?: { q: string; a: string }[];
 }
 
 const POSTS: Post[] = [
+  {
+    slug: "bim-in-der-elektroplanung",
+    title: "BIM in der Elektroplanung (HOAI LPH 1–8)",
+    date: "17. Dezember 2026",
+    dateISO: "2026-12-17",
+    category: "Leitfaden",
+    excerpt:
+      "Was ein koordiniertes Revit-Modell in der Elektroplanung leistet: Ablauf über die HOAI-Leistungsphasen 1 bis 8, Kollisionsprüfung vor der Baustelle, DIN 18015 und VDE — und welche Fehler sich so vermeiden lassen.",
+    img: "/uploads/blog-ghid.jpg",
+    readMin: 8,
+    faqs: [
+      {
+        q: "Was bringt BIM in der Elektroplanung auf der Baustelle?",
+        a: "BIM in der Elektroplanung heißt ein koordiniertes 3D-Modell in Revit, aus dem Grundrisse, Schnitte und Trassen stammen. Konflikte mit Architektur, Tragwerk und anderen Gewerken werden digital geprüft, bevor auf der Baustelle umgeplant wird.",
+      },
+      {
+        q: "Welche HOAI-Leistungsphasen deckt die Elektroplanung ab?",
+        a: "Die Elektroplanung nach HOAI umfasst die Leistungsphasen LPH 1 bis 8: Grundlagenermittlung, Vorplanung, Entwurfsplanung, Genehmigungsplanung, Ausführungsplanung, Vorbereitung der Vergabe, Mitwirkung bei der Vergabe und Objektüberwachung. LPH 9, die Objektbetreuung, ist eine eigene Leistung.",
+      },
+      {
+        q: "Welche Normen gelten für die elektrische Anlage im Modell?",
+        a: "Wohngebäude werden nach DIN 18015 ausgestattet. Die Niederspannungsanlage folgt der VDE, insbesondere der DIN-VDE-0100-Reihe, und den Technischen Anschlussbedingungen des zuständigen Netzbetreibers.",
+      },
+      {
+        q: "Welche Konflikte findet die Kollisionsprüfung, und welche nicht?",
+        a: "Die Kollisionsprüfung findet geometrische Konflikte: Trassen gegen Lüftung, Tragwerk oder zu enge Deckenhohlräume, und Verteiler ohne Bedienzone. Sie ersetzt weder die Dimensionierung nach VDE noch die Ausstattung nach DIN 18015.",
+      },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Für Bauherren, Architekten und Projektentwickler ist BIM in der Elektroplanung kein nachträgliches 3D-Bild der 2D-Pläne. Es ist ein koordiniertes Modell in Revit, das die elektrische Anlage durch die HOAI-Leistungsphasen 1 bis 8 trägt — gemeinsam mit Architektur, Tragwerk und den anderen Gewerken, und prüfbar, bevor die Baustelle steht.",
+      },
+      { t: "h2", text: "Was ein koordiniertes Elektromodell leistet" },
+      {
+        t: "p",
+        text: "In Revit liegen Beleuchtung, Steckdosen und Stromkreise, Kabeltrassen, Verteiler, Hausanschluss sowie Erdung und Blitzschutz im selben Modell wie das Gebäude. Eine verschobene Trasse oder ein neuer Verteilerstandort bleibt im Modell nachvollziehbar, statt in einer losen Plansammlung unterzugehen.",
+      },
+      {
+        t: "p",
+        text: "Für den Auftraggeber heißt das: Grundrisse und Schnitte kommen aus einer Quelle. Was der Elektriker auf der Baustelle in der Hand hat, ist derselbe Stand, den Architekt und Fachplaner freigegeben haben.",
+      },
+      { t: "h2", text: "Kollisionsprüfung, bevor die Baustelle steht" },
+      {
+        t: "p",
+        text: "Die digitale Kollisionsprüfung legt die Elektrotrassen gegen Architektur, Tragwerk, Lüftung und Sanitär. Typische Konflikte sind eine Trasse, die einen Unterzug oder einen Lüftungskanal schneidet, ein Verteiler ohne Montage- und Bedienzone und ein Deckenhohlraum, der für Kabelrinne und die übrigen Gewerke nicht reicht.",
+      },
+      {
+        t: "p",
+        text: "Auf der Baustelle wird daraus Umplanung, Nachtrag und Stillstand. Im Modell ist derselbe Konflikt eine Koordinationsrunde, solange die Geometrie noch geändert werden kann.",
+      },
+      {
+        t: "callout",
+        text: "Mayer E-Concept arbeitet mit koordinierten BIM-Modellen und digitaler Kollisionsprüfung. Die Prüfung macht den Konflikt sichtbar. Die Entscheidung, welches Gewerk ausweicht, bleibt eine fachliche, keine automatische.",
+      },
+      { t: "h2", text: "Ablauf über die HOAI-Leistungsphasen 1 bis 8" },
+      {
+        t: "p",
+        text: "Die Leistungsphasen legen fest, welches Planungsergebnis jeweils geschuldet ist. Im Modell wächst der Detaillierungsgrad mit, statt in jeder Phase neu gezeichnet zu werden.",
+      },
+      {
+        t: "ul",
+        items: [
+          "LPH 1 Grundlagenermittlung: Nutzung, Anschlussleistung, besondere Räume und die Anforderungen von Bauherr und Netzbetreiber klären.",
+          "LPH 2 Vorplanung: Konzept für Verteilung, Trassenprinzip und Technikräume, erste Abstimmung mit der Architektur.",
+          "LPH 3 Entwurfsplanung: durchgearbeitetes System mit Stromkreisen, Trassen und Verteilern, als Grundlage für Kosten und Koordination.",
+          "LPH 4 Genehmigungsplanung: Unterlagen für Behörden und den Netzbetreiber, abgestimmt auf die Technischen Anschlussbedingungen.",
+          "LPH 5 Ausführungsplanung: maßstäbliche Pläne und das koordinierte Modell für die Montage, inklusive der bereinigten Kollisionen.",
+          "LPH 6 Vorbereitung der Vergabe: Leistungsverzeichnis und Massen aus der Planung, damit alle Angebote dieselbe Grundlage haben.",
+          "LPH 7 Mitwirkung bei der Vergabe: Angebote fachlich vergleichen und die beauftragte Lösung in die Planung zurückführen.",
+          "LPH 8 Objektüberwachung: Ausführung gegen Modell und freigegebene Pläne prüfen, Änderungen nachführen, Dokumentation für den Betrieb übergeben.",
+        ],
+      },
+      { t: "h2", text: "DIN 18015 und VDE gehören in das Modell" },
+      {
+        t: "p",
+        text: "Bei Wohngebäuden beschreibt DIN 18015 Art und Umfang der elektrischen Ausstattung, von der Mindestausstattung bis zu den Stromkreisen, die eine Wohnung tatsächlich braucht. Die Anlage selbst wird nach der DIN-VDE-0100-Reihe bemessen und errichtet. Dazu kommen die Technischen Anschlussbedingungen des zuständigen Netzbetreibers.",
+      },
+      {
+        t: "p",
+        text: "Im BIM-Ablauf gehören diese Regeln in die frühen Phasen: Ausstattung nach DIN 18015 im Entwurf, Schutz- und Querschnittsnachweise zur VDE, Anschluss an die TAB in der Genehmigungsplanung. Ein Modell, das nur Geometrie enthält und die Norm erst in einem nachgereichten PDF führt, hilft weder dem Prüfer noch dem Ausführenden.",
+      },
+      { t: "h2", text: "Typische Fehler, die sich vermeiden lassen" },
+      {
+        t: "ul",
+        items: [
+          "Das Modell entsteht erst nach der 2D-Planung, als nachträgliche Darstellung. Die Kollisionen stecken dann schon in den ausgeschriebenen Plänen.",
+          "Trassen werden ohne realen Querschnitt und ohne Biegeradien modelliert. Die Prüfung meldet frei, die Rinne passt später nicht.",
+          "Architektur und Haustechnik laufen in getrennten Dateiständen. Geprüft wird ein veralteter Stand.",
+          "Verteiler und Hausanschluss werden gesetzt, ohne Bedien- und Fluchtwege mit der Architektur zu klären.",
+          "Änderungen aus der Objektüberwachung (LPH 8) landen nur auf dem Papier. Das Modell, das der Betrieb später nutzt, stimmt nicht mehr.",
+          "DIN 18015 wird als Ausstattungsliste am Ende angehängt, statt die Stromkreise im Entwurf danach aufzubauen.",
+        ],
+      },
+      { t: "h2", text: "Was Auftraggeber und Architekten festlegen sollten" },
+      {
+        t: "p",
+        text: "Beauftragen Sie die Elektroplanung als durchgängiges Modell über die vereinbarten Leistungsphasen, nicht als losen Plansatz je Phase. Klären Sie, wer das Koordinationsmodell führt, in welchem Rhythmus die Kollisionsprüfung läuft und welche Gewerke darin enthalten sind.",
+      },
+      {
+        t: "p",
+        text: "Mayer E-Concept (SC Mayer E-Concept SRL, Sibiu) plant Elektroanlagen in Revit für Projekte in Deutschland, über die Leistungsphasen LPH 1–8, nach HOAI, DIN 18015 und VDE. Das Büro ist ISO 9001:2015 zertifiziert. Die Erstberatung ist unverbindlich.",
+      },
+      { t: "h2", text: "Häufige Fragen" },
+      {
+        t: "h3",
+        text: "Was bringt BIM in der Elektroplanung auf der Baustelle?",
+      },
+      {
+        t: "p",
+        text: "BIM in der Elektroplanung heißt ein koordiniertes 3D-Modell in Revit, aus dem Grundrisse, Schnitte und Trassen stammen. Konflikte mit Architektur, Tragwerk und anderen Gewerken werden digital geprüft, bevor auf der Baustelle umgeplant wird.",
+      },
+      {
+        t: "h3",
+        text: "Welche HOAI-Leistungsphasen deckt die Elektroplanung ab?",
+      },
+      {
+        t: "p",
+        text: "Die Elektroplanung nach HOAI umfasst die Leistungsphasen LPH 1 bis 8: Grundlagenermittlung, Vorplanung, Entwurfsplanung, Genehmigungsplanung, Ausführungsplanung, Vorbereitung der Vergabe, Mitwirkung bei der Vergabe und Objektüberwachung. LPH 9, die Objektbetreuung, ist eine eigene Leistung.",
+      },
+      {
+        t: "h3",
+        text: "Welche Normen gelten für die elektrische Anlage im Modell?",
+      },
+      {
+        t: "p",
+        text: "Wohngebäude werden nach DIN 18015 ausgestattet. Die Niederspannungsanlage folgt der VDE, insbesondere der DIN-VDE-0100-Reihe, und den Technischen Anschlussbedingungen des zuständigen Netzbetreibers.",
+      },
+      {
+        t: "h3",
+        text: "Welche Konflikte findet die Kollisionsprüfung, und welche nicht?",
+      },
+      {
+        t: "p",
+        text: "Die Kollisionsprüfung findet geometrische Konflikte: Trassen gegen Lüftung, Tragwerk oder zu enge Deckenhohlräume, und Verteiler ohne Bedienzone. Sie ersetzt weder die Dimensionierung nach VDE noch die Ausstattung nach DIN 18015.",
+      },
+    ],
+  },
   {
     slug: "elektroplanung-was-sie-wissen-muessen",
     title: "Elektroplanung – Was Sie wissen müssen",
@@ -258,6 +400,7 @@ export async function generateMetadata({
       type: "article",
       locale: "de_DE",
       siteName: "Mayer E-Concept",
+      ...(post.dateISO ? { publishedTime: post.dateISO } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -279,7 +422,7 @@ export default async function BlogPostPageDe({
 
   const related = POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
-  const articleLd = {
+  const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
@@ -289,12 +432,31 @@ export default async function BlogPostPageDe({
     publisher: { "@type": "Organization", name: "Mayer E-Concept" },
     url: `${SITE_URL}/blog/${post.slug}`,
   };
+  if (post.dateISO) {
+    articleLd.datePublished = post.dateISO;
+    articleLd.dateModified = post.dateISO;
+  }
+
+  const jsonLd = post.faqs?.length
+    ? [
+        articleLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : articleLd;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeaderDe />
       <main>

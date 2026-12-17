@@ -5,6 +5,16 @@ import { SectionDivider } from "@/components/section-divider";
 
 export const DE_POSTS = [
   {
+    slug: "bim-in-der-elektroplanung",
+    title: "BIM in der Elektroplanung (HOAI LPH 1–8)",
+    date: "17. Dezember 2026",
+    category: "Leitfaden",
+    excerpt:
+      "Was ein koordiniertes Revit-Modell in der Elektroplanung leistet: Ablauf über die HOAI-Leistungsphasen 1 bis 8, Kollisionsprüfung vor der Baustelle, DIN 18015 und VDE — und welche Fehler sich so vermeiden lassen.",
+    img: "/uploads/blog-ghid.jpg",
+    readMin: 8,
+  },
+  {
     slug: "elektroplanung-was-sie-wissen-muessen",
     title: "Elektroplanung – Was Sie wissen müssen",
     date: "18. Oktober 2024",
