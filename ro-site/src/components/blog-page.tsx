@@ -5,6 +5,15 @@ import { SectionDivider } from "@/components/section-divider";
 
 const POSTS = [
   {
+    slug: "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
+    title: "Panouri fotovoltaice pe o clădire existentă: când devine tabloul electric vechi o cheltuială neprevăzută",
+    date: "17 decembrie 2026",
+    category: "Practică",
+    excerpt:
+      "Panourile sunt în ofertă, tabloul nu l-a deschis nimeni. La dosarul de prosumator contează puterea din ATR, branșamentul, locul din tablou și buletinul PRAM. Ce se verifică înainte de avans, ca racordarea să nu se blocheze.",
+    img: "/uploads/pv-wallbox-schema.jpg",
+  },
+  {
     slug: "avantajele-colaborarii-cu-un-proiectant-local",
     title: "Avantajele colaborării cu un proiectant local",
     date: "9 decembrie 2024",

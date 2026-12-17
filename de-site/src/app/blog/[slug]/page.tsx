@@ -17,14 +17,140 @@ interface Post {
   slug: string;
   title: string;
   date: string;
+  /** ISO-Datum für Article-JSON-LD und Open Graph. Nur gesetzt, wenn bekannt. */
+  dateISO?: string;
   category: string;
   excerpt: string;
   img: string;
   readMin: number;
   blocks: Block[];
+  /** Sichtbare FAQ, zusätzlich als FAQPage für Answer Engines. */
+  faqs?: { q: string; a: string }[];
 }
 
 const POSTS: Post[] = [
+  {
+    slug: "pv-anlage-alter-zaehlerschrank-bestandsgebaeude",
+    title: "PV-Anlage am Bestandsgebäude: Wann der alte Zählerschrank zum Kostentreiber wird",
+    date: "17. Dezember 2026",
+    dateISO: "2026-12-17",
+    category: "Praxis",
+    excerpt:
+      "PV, Speicher und Wallbox machen aus dem alten Zählerschrank Dauerbetrieb. Dann endet der Bestandsschutz, und es gelten VDE-AR-N 4100 und die TAB — nicht der Stand von damals. Woran Sie den Umbau erkennen, bevor der Vertrag zu ist.",
+    img: "/uploads/pv-wallbox-schema.jpg",
+    readMin: 8,
+    faqs: [
+      {
+        q: "Wann verliert ein alter Zählerschrank bei einer PV-Anlage den Bestandsschutz?",
+        a: "Sobald die Zähleranlage für die Einspeisung wesentlich geändert wird. Ein unangetasteter Schrank darf im Bestand bleiben. Werden Verdrahtung, Schutzorgane, Messkonzept oder die Betriebsart angefasst — Dauerbetrieb durch Wechselrichter, Speicher oder Wallbox —, gilt für diesen Teil VDE-AR-N 4100 zusammen mit der TAB des Netzbetreibers. Die übrige, unveränderte Hausinstallation verliert den Bestandsschutz damit nicht automatisch.",
+      },
+      {
+        q: "Was ändert sich durch den Dauerbetrieb nach VDE-AR-N 4100?",
+        a: "Der Zählerplatz muss seinen Bemessungsstrom dauerhaft führen, nicht nur kurze Einschaltspitzen. Wechselrichter und Speicher laufen stundenlang, eine Wallbox ebenfalls. Die alte Auslegung für Aussetzbetrieb — typisch 10 mm² in der Zählerverdrahtung — ist dafür nicht gebaut. Im Dauerbetrieb wird der Hauptstrompfad eines direkt messenden Platzes mit 16 mm² Kupfer verdrahtet, und der Schrank muss diese Wärme abführen können.",
+      },
+      {
+        q: "Sind SLS-Schalter und Überspannungsschutz bei PV immer Pflicht?",
+        a: "Der SLS-Schalter ja, sobald der Zählerplatz neu errichtet oder wesentlich erneuert wird. VDE-AR-N 4100 setzt den selektiven Hauptleitungsschutzschalter in den plombierbaren Vorzählerbereich. Überspannungsschutz ist für diese geänderte Anlage nach DIN VDE 0100-443 der Regelfall. Typ 2 am Zählerplatz reicht meist. Typ 1 oder Typ 1+2 wird fällig, wenn eine äußere Blitzschutzanlage vorhanden ist oder die TAB das verlangt. Immer Typ 1+2 steht so nicht in der Norm.",
+      },
+      {
+        q: "Lässt sich ein alter Zählerschrank nachrüsten oder muss er immer komplett neu?",
+        a: "Nachrüsten geht, wenn der Kasten Platz für SLS, Überspannungsschutz und den Raum für Zusatzanwendungen hergibt, die Zählerverdrahtung auf den Querschnitt für Dauerbetrieb gebracht werden kann, PE und N sich trennen lassen und die TAB den umgebauten Schrank akzeptiert. Neu wird er, wenn er zugeklebt, ausgeschäumt oder zu klein ist, oder wenn der Netzbetreiber einen Zählerplatz nach aktueller VDE-AR-N 4100 als Bedingung der Einspeisung nennt. Das steht in der TAB und lässt sich klären, bevor der PV-Vertrag unterschrieben ist.",
+      },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Die Module sind verkauft, das Gerüst ist bestellt, und dann macht jemand den Zählerschrank auf. Baujahr irgendwo zwischen 1975 und 1995: nichts Plombierbares vor dem Zähler, kein Überspannungsschutz, ein PEN, Adern mit 10 mm², die Hutschiene voll. Ab hier wird die Anlage teuer. Nicht wegen der Module.",
+      },
+      { t: "h2", text: "Aus Aussetzbetrieb wird Dauerbetrieb" },
+      {
+        t: "p",
+        text: "Der Schrank hat jahrzehntelang gehalten, weil der Haushalt in Stößen zieht. Herd an, Herd aus, Waschmaschine eine Stunde, danach Ruhe. Das ist Aussetzbetrieb. Das Kupfer kühlt in den Pausen ab. Ein Wechselrichter speist über Stunden am Stück ein. Ein Speicher lädt und entlädt über Stunden. Eine Wallbox zieht, solange das Auto hängt. Dieselben Klemmen, dieselben Adern, keine Pause.",
+      },
+      {
+        t: "p",
+        text: "VDE-AR-N 4100 legt den Zählerplatz auf Dauerbetrieb aus. Er muss seinen Bemessungsstrom halten, nicht nur einen kurzen Einschaltstoß. Die alte Auslegung für Aussetzbetrieb ist genau dafür nicht gebaut. Wer dort einen Zweirichtungszähler, eine Steuerbox und neue Abgänge hineinsetzt, ändert die Betriebsart des Schranks.",
+      },
+      {
+        t: "h2",
+        text: "Wann der Bestandsschutz aufhört",
+      },
+      {
+        t: "p",
+        text: "Bestandsschutz heißt: Was damals regelkonform errichtet wurde und heute noch sicher ist, darf bleiben, solange es nicht wesentlich geändert wird. Eine PV-Anlage ändert die Zähleranlage. Die Energie fließt in zwei Richtungen, aus der Stoßlast wird Dauerlast, aus dem Bezugszähler wird ein Zweirichtungszähler. Das ist eine wesentliche Änderung dieses Teils. Für den Zählerschrank und die Schnittstelle zum Netz gelten dann VDE-AR-N 4100 und die Technischen Anschlussbedingungen des Netzbetreibers, nicht der Stand von 1985.",
+      },
+      {
+        t: "p",
+        text: "Die übrige Hausinstallation werfen Sie damit nicht automatisch um. Unangetastete Stromkreise bleiben Bestand. Angefasst wird, was angefasst werden muss: der Zählerplatz. Die Erzeugungsanlage selbst — Wechselrichter, Schutz, Einspeisegrenzen — hängt zusätzlich an VDE-AR-N 4105. Der Schrank ist das Thema der 4100 und der TAB. Wer beides in einen Topf wirft, plant am eigentlichen Konflikt vorbei.",
+      },
+      {
+        t: "callout",
+        text: "Der Satz „Zählerschrank bauseits vorhanden“ im PV-Vertrag ist die Stelle, an der der Nachtrag entsteht. Die TAB Ihres Netzbetreibers ist öffentlich. Lesen Sie sie, bevor Sie unterschreiben, nicht wenn der Monteur mit dem Zweirichtungszähler vor der Tür steht.",
+      },
+      { t: "h2", text: "Was im alten Schrank konkret nicht mehr reicht" },
+      {
+        t: "ul",
+        items: [
+          "Kein SLS im Vorzählerbereich. Der selektive Hauptleitungsschutzschalter sitzt vor dem Zähler, ist plombierbar und trennt die Anlage, ohne dass der Netzbetreiber die Hausanschlusssicherung ziehen muss. Fehlt er, ist der Schrank nach VDE-AR-N 4100 kein fertiger Zählerplatz — sobald Sie ihn für die PV anfassen.",
+          "Kein Überspannungsschutz, oder ein SPD irgendwo in der Unterverteilung, mit einem halben Meter Leitung bis zum PE. Für die geänderte Anlage ist Schutz nach DIN VDE 0100-443 der Regelfall. Typ 2 am Zählerplatz ist der Normalfall. Typ 1 oder Typ 1+2 wird fällig, wenn eine äußere Blitzschutzanlage da ist oder die TAB sie verlangt. Nicht, weil es auf dem Angebot steht.",
+          "Kein APZ und kein Raum für Zusatzanwendungen (RfZ). Smart-Meter-Gateway und Steuerbox brauchen einen definierten, plombierbaren Platz. Eine Zählerplatte mit sechs Automaten darunter hat den nicht. Eine Steuerbox auf die Tür kleben ist keine Lösung, die der Netzbetreiber plombiert.",
+          "Zählerverdrahtung 10 mm², manchmal weniger, ausgelegt für Aussetzbetrieb. Im Dauerbetrieb führt der Platz seinen Bemessungsstrom über Stunden. Der Hauptstrompfad eines direkt messenden Platzes wird dann mit 16 mm² Kupfer verdrahtet. Steht 10 mm² auf der Ader und ist der Schrank ausgeschäumt, sehen Sie einen Tausch, keine kleine Ergänzung.",
+          "TN-C bis hinter den Zähler: ein PEN, keine getrennte PE- und N-Schiene. Wechselrichter, SPD und FI brauchen die Aufteilung an einer definierten Stelle und danach keine Brücke mehr. Eine PEN-Brücke hinter dem FI macht den FI blind.",
+          "Erdung, die nur eine grün-gelbe Ader ist. Keine Haupterdungsschiene, kein auffindbarer Erder, Modulgestell nicht im Potentialausgleich. Ein SPD kann nur ableiten, was die Erdung auch annimmt. Gibt es eine äußere Blitzschutzanlage, muss das Gestell dazu passen: getrennt oder eingebunden, nicht irgendwie mit verbunden.",
+          "Keine Reserve. Wechselrichter, Speicher und Wallbox sind eigene Abgänge, beschriftet, mit Wärme. Eine volle Hutschiene ist kein Reservefeld. Wer die Geräte trotzdem hineinzwängt, drückt die Tür gegen die Klemmen.",
+        ],
+      },
+      { t: "h2", text: "Nachrüsten geht. Manchmal. Oft nicht." },
+      {
+        t: "p",
+        text: "Eine Nachrüstung im bestehenden Gehäuse ist ein ehrlicher Weg, wenn alle diese Punkte zutreffen: Platz für den SLS im Vorzählerbereich, für den SPD und für ein RfZ, das sich so plombieren lässt, wie die TAB es will. Die Hauptleiter lassen sich auf den Querschnitt für Dauerbetrieb tauschen, ohne den Kasten zu zerstören. PE und N lassen sich auf einer richtigen Schiene trennen. Die Erdung ist vorhanden und nachweisbar. Und der Netzbetreiber nimmt einen umgebauten Schrank ab, nicht nur einen neuen Zählerplatz nach heutigem Standard.",
+      },
+      {
+        t: "p",
+        text: "Ein kompletter Tausch ist fällig, wenn der Schrank ein kleines Einzelfeld ist oder eingeputzt, ohne oberen und unteren Anschlussraum. Wenn die Adern ausgeschäumt, aus Aluminium oder bereits verfärbt sind. Wenn sich kein plombierbarer Vorzählerbereich bauen lässt. Oder wenn die TAB eine Erzeugungsanlage nur mit einem Zählerplatz nach VDE-AR-N 4100 akzeptiert. Dann ist das Geld für eine halbe Nachrüstung verloren: Sie zahlen den Umbau und fallen bei der Plombierung trotzdem durch.",
+      },
+      {
+        t: "p",
+        text: "Welcher der beiden Wege gilt, steht nicht im Moduldatenblatt. Es steht in der TAB und im offenen Schrank. Beides lässt sich klären, bevor Anzahlung und Liefertermin feststehen. Danach wird aus derselben Klärung ein Nachtrag, und der Netzbetreiber kommt ein zweites Mal, weil die erste Plombierung nicht hält.",
+      },
+      { t: "h2", text: "Fünf Punkte, bevor die Anzahlung rausgeht" },
+      {
+        t: "ul",
+        items: [
+          "1. Schrank zu und auf fotografieren: Vorzählerbereich, Zählerfeld, Verteilung. Ist ein SLS da, ist ein SPD da, gibt es ein Feld für APZ und RfZ oder nur eine Zählerplatte.",
+          "2. Aufdruck auf der Zählerverdrahtung lesen. 10 mm² oder 16 mm². Und notieren, ob ein PEN ankommt oder PE und N schon getrennt sind.",
+          "3. Haupterdungsschiene und Erder suchen. Eine einzelne grün-gelbe Ader ohne Klemmstelle und ohne Verbindung zur Haupterdung ist keine Erdung.",
+          "4. Freie Teilungseinheiten zählen, dann die Tür schließen. Passt ein Abgang für den Wechselrichter, einer für den Speicher, einer für die Wallbox, plus SPD, ohne dass die Tür auf den Geräten liegt.",
+          "5. TAB des Netzbetreibers zur Erzeugungsanlage besorgen und eine Frage schriftlich klären: Wird der vorhandene Schrank nach Nachrüstung von SLS, SPD und RfZ abgenommen, oder ist ein neuer Zählerplatz nach VDE-AR-N 4100 Bedingung der Einspeisezusage.",
+        ],
+      },
+      {
+        t: "p",
+        text: "Wer diese fünf Punkte vor dem Vertrag hat, weiß, ob der Schrank eine Ergänzung ist oder der eigentliche Posten. Mayer E-Concept prüft genau diese Schnittstelle — Zählerplatz, VDE-AR-N 4100, TAB —, bevor im Angebot „Bestand ausreichend“ steht. Die Erstberatung ist unverbindlich.",
+      },
+      { t: "h2", text: "Häufige Fragen" },
+      { t: "h3", text: "Wann verliert ein alter Zählerschrank bei einer PV-Anlage den Bestandsschutz?" },
+      {
+        t: "p",
+        text: "Sobald die Zähleranlage für die Einspeisung wesentlich geändert wird. Ein unangetasteter Schrank darf im Bestand bleiben. Werden Verdrahtung, Schutzorgane, Messkonzept oder die Betriebsart angefasst — Dauerbetrieb durch Wechselrichter, Speicher oder Wallbox —, gilt für diesen Teil VDE-AR-N 4100 zusammen mit der TAB des Netzbetreibers. Die übrige, unveränderte Hausinstallation verliert den Bestandsschutz damit nicht automatisch.",
+      },
+      { t: "h3", text: "Was ändert sich durch den Dauerbetrieb nach VDE-AR-N 4100?" },
+      {
+        t: "p",
+        text: "Der Zählerplatz muss seinen Bemessungsstrom dauerhaft führen, nicht nur kurze Einschaltspitzen. Wechselrichter und Speicher laufen stundenlang, eine Wallbox ebenfalls. Die alte Auslegung für Aussetzbetrieb — typisch 10 mm² in der Zählerverdrahtung — ist dafür nicht gebaut. Im Dauerbetrieb wird der Hauptstrompfad eines direkt messenden Platzes mit 16 mm² Kupfer verdrahtet, und der Schrank muss diese Wärme abführen können.",
+      },
+      { t: "h3", text: "Sind SLS-Schalter und Überspannungsschutz bei PV immer Pflicht?" },
+      {
+        t: "p",
+        text: "Der SLS-Schalter ja, sobald der Zählerplatz neu errichtet oder wesentlich erneuert wird. VDE-AR-N 4100 setzt den selektiven Hauptleitungsschutzschalter in den plombierbaren Vorzählerbereich. Überspannungsschutz ist für diese geänderte Anlage nach DIN VDE 0100-443 der Regelfall. Typ 2 am Zählerplatz reicht meist. Typ 1 oder Typ 1+2 wird fällig, wenn eine äußere Blitzschutzanlage vorhanden ist oder die TAB das verlangt. Immer Typ 1+2 steht so nicht in der Norm.",
+      },
+      { t: "h3", text: "Lässt sich ein alter Zählerschrank nachrüsten oder muss er immer komplett neu?" },
+      {
+        t: "p",
+        text: "Nachrüsten geht, wenn der Kasten Platz für SLS, Überspannungsschutz und den Raum für Zusatzanwendungen hergibt, die Zählerverdrahtung auf den Querschnitt für Dauerbetrieb gebracht werden kann, PE und N sich trennen lassen und die TAB den umgebauten Schrank akzeptiert. Neu wird er, wenn er zugeklebt, ausgeschäumt oder zu klein ist, oder wenn der Netzbetreiber einen Zählerplatz nach aktueller VDE-AR-N 4100 als Bedingung der Einspeisung nennt. Das steht in der TAB und lässt sich klären, bevor der PV-Vertrag unterschrieben ist.",
+      },
+    ],
+  },
   {
     slug: "elektroplanung-was-sie-wissen-muessen",
     title: "Elektroplanung – Was Sie wissen müssen",
@@ -258,6 +384,7 @@ export async function generateMetadata({
       type: "article",
       locale: "de_DE",
       siteName: "Mayer E-Concept",
+      ...(post.dateISO ? { publishedTime: post.dateISO } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -279,7 +406,7 @@ export default async function BlogPostPageDe({
 
   const related = POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
-  const articleLd = {
+  const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
@@ -289,12 +416,31 @@ export default async function BlogPostPageDe({
     publisher: { "@type": "Organization", name: "Mayer E-Concept" },
     url: `${SITE_URL}/blog/${post.slug}`,
   };
+  if (post.dateISO) {
+    articleLd.datePublished = post.dateISO;
+    articleLd.dateModified = post.dateISO;
+  }
+
+  const jsonLd = post.faqs?.length
+    ? [
+        articleLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : articleLd;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeaderDe />
       <main>

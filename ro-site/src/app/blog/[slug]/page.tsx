@@ -17,14 +17,132 @@ interface Post {
   slug: string;
   title: string;
   date: string;
+  /** Dată ISO pentru JSON-LD Article și Open Graph. Doar când este cunoscută. */
+  dateISO?: string;
   category: string;
   excerpt: string;
   img: string;
   readMin: number;
   blocks: Block[];
+  /** FAQ vizibil, emis și ca FAQPage pentru motoarele de răspuns. */
+  faqs?: { q: string; a: string }[];
 }
 
 const POSTS: Post[] = [
+  {
+    slug: "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
+    title: "Panouri fotovoltaice pe o clădire existentă: când devine tabloul electric vechi o cheltuială neprevăzută",
+    date: "17 decembrie 2026",
+    dateISO: "2026-12-17",
+    category: "Practică",
+    excerpt:
+      "Panourile sunt în ofertă, tabloul nu l-a deschis nimeni. La dosarul de prosumator contează puterea din ATR, branșamentul, locul din tablou și buletinul PRAM. Ce se verifică înainte de avans, ca racordarea să nu se blocheze.",
+    img: "/uploads/pv-wallbox-schema.jpg",
+    readMin: 8,
+    faqs: [
+      {
+        q: "Trebuie schimbat tabloul electric vechi când instalez panouri fotovoltaice?",
+        a: "Nu întotdeauna. Se schimbă când nu are loc pentru întreruptorul invertorului, pentru descărcător și pentru măsura cerută de operator, când conductorii sunt de aluminiu oxidat sau subdimensionați pentru un curent care circulă ore în șir, sau când schema nu permite protecția diferențială cerută. Dacă tabloul are șină liberă, conductori de cupru sănătoși și o priză de pământ reală, de multe ori se completează. Concluzia se dă cu ușa deschisă, nu din ofertă.",
+      },
+      {
+        q: "Ce verifică operatorul de distribuție la dosarul de prosumator?",
+        a: "Concordanța cu ATR-ul: puterea aprobată, monofazat sau trifazat, punctul de delimitare, schema monofilară, protecțiile, contorul — de regulă bidirecțional —, datele invertorului și măsurătorile, inclusiv buletinul PRAM. Certificatul de racordare vine după execuție și după montarea contorului. Ce este în dosar și nu se potrivește cu ce este în perete se întoarce.",
+      },
+      {
+        q: "Când este nevoie de spor de putere sau trecere de la monofazat la trifazat?",
+        a: "Când puterea invertorului sau a instalației depășește puterea aprobată în ATR și în certificatul de racordare existente, sau când condițiile operatorului nu acceptă injecția pe branșamentul monofazat pe care îl aveți. Sporul de putere și trecerea la trifazat sunt o lucrare de branșament, cu aviz, nu o punte în tablou. Se cer înainte de alegerea invertorului.",
+      },
+      {
+        q: "De ce contează priza de pământ și buletinul PRAM pentru fotovoltaice?",
+        a: "Descărcătorul și carcasa invertorului descarcă defectul în pământ. Buletinul PRAM măsoară rezistența prizei, continuitatea PE, izolația și declanșarea diferențialului. Fără electrod, sau cu PE întrerupt între tablou și invertor, buletinul nu iese, iar operatorul nu finalizează racordarea. Valoarea admisă nu este un număr universal: o stabilește proiectul, după schema de protecție. Lipsa prizei se vede și fără aparat.",
+      },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Omul semnează pentru panouri și invertor. Nimeni nu deschide tabloul. Peste câteva săptămâni, operatorul de distribuție se uită la dosarul de prosumator și nu racordează: branșament monofazat cu puterea aprobată depășită, tablou fără loc de întreruptor, priză de pământ care nu trece buletinul PRAM. Panourile sunt deja pe acoperiș.",
+      },
+      { t: "h2", text: "Prosumator înseamnă racord, nu doar acoperiș" },
+      {
+        t: "p",
+        text: "Nu puneți doar module pe o șarpantă. Schimbați legătura cu rețeaua. Operatorul nu citește broșura. Se uită la avizul tehnic de racordare, la puterea aprobată, la numărul de faze, la contor și la faptul că instalația din teren este cea din proiect.",
+      },
+      {
+        t: "p",
+        text: "Ordinea reală este asta. Înainte de lucrări cereți un ATR care acoperă și producția, nu doar consumul vechi. În ATR stau puterea și condițiile. Proiectul — memoriu, schemă monofilară, tablou — trebuie să fie același lucru, nu o variantă mai frumoasă. După execuție vin măsurătorile, operatorul montează contorul bidirecțional, și abia apoi certificatul de racordare închide racordarea. Dosarul se blochează exact unde casa veche nu a fost văzută: tablou, branșament, priză de pământ.",
+      },
+      {
+        t: "callout",
+        text: "În Sibiu operatorul este DEER. În altă localitate este altul. Condițiile din ATR nu se copiază de la vecin. Se citesc pe avizul dumneavoastră, înainte de avansul pentru panouri.",
+      },
+      { t: "h2", text: "Ce este în tablou, când îl desfaci" },
+      {
+        t: "ul",
+        items: [
+          "Siguranțe fuzibile, riglete arse, zero loc pe șină. Invertorul are nevoie de întreruptor propriu. Dacă ușa nu se închide cu el montat, nu este înghesuială acceptabilă: este tablou nou sau un cofret suplimentar legat corect. Asta se desenează înainte, nu se improviză în pod.",
+          "Aluminiu din anii ’70–’80, cleme oxidate, conductori care s-au încălzit deja la aragaz. Un invertor împinge curent ore în șir, nu un vârf de câteva minute. Pe aluminiu oxidat, îmbinarea cedează. „Merge și așa“ nu este o soluție de racordare.",
+          "Niciun loc pentru contorul cerut de operator, pentru transformatoare de curent sau pentru descărcătoare. La puterile la care măsura se face prin transformatoare de curent, clemele nu se lipesc de capac. Descărcătorul de pe partea de curent alternativ stă în tablou, cu legătură scurtă la pământ. Fără șină și fără PE, nu ai unde să-l pui. Pe curent continuu, descărcătorul ține de invertor și de stringuri — și tot trebuie să încapă undeva, nu în buzunarul ofertantului.",
+          "Priză de pământ lipsă sau mâncată. La casă veche găsim un țăruș ruginit sau, mai rău, o sârmă verde-galben care se oprește în tencuială. Buletinul PRAM măsoară rezistența prizei, continuitatea PE, izolația și declanșarea diferențialului. Fără electrod, sau dacă PE nu ajunge la invertor și la descărcător, buletinul nu iese și operatorul nu închide racordarea. Nu există o valoare unică în ohmi pentru orice casă: o stabilește proiectul, după schema de protecție. Fără electrod nu ai ce măsura.",
+          "Diferențial lipsă, sau un diferențial tip AC pus pe toată casa. Invertorul produce curenți de fugă. Manualul spune ce protecție acceptă — de regulă tip A, la unele echipamente tip B. Un tip AC vechi fie nu vede defectul, fie declanșează fără motiv, și apoi cineva îl șuntează. NP-I7 cere protecție diferențială pe circuitele de persoane. Circuitul invertorului se protejează cum spun proiectul și manualul, nu cu ce a mai rămas pe șină.",
+          "Proiectul care desenează doar stringurile și scrie „tabloul existent se păstrează“, fără ca cineva să fi deschis ușa. NP-I7 acoperă secțiunile, protecțiile, împământarea și felul în care instalația nouă se leagă de cea veche. O ștampilă pe un memoriu care nu a văzut tabloul nu este proiect.",
+        ],
+      },
+      { t: "h2", text: "Puterea din ATR nu se negociază în ofertă" },
+      {
+        t: "p",
+        text: "Pe certificatul de racordare vechi, sau pe factură, scrie ce v-a aprobat operatorul pentru consum: putere și monofazat sau trifazat. ATR-ul de prosumator nu vă mărește singur puterea și nu vă trece dintr-o fază în trei. Dacă invertorul, casa și o eventuală stație de încărcare depășesc puterea aprobată, sau dacă operatorul nu acceptă injecția pe branșamentul monofazat pe care îl aveți, urmează spor de putere sau trecere la trifazat. Asta este branșament nou, cu aviz, nu o punte în tablou.",
+      },
+      {
+        t: "p",
+        text: "Invertorul se alege după puterea și fazele din ATR, nu invers. Cine cumpără întâi echipamentul și abia apoi întreabă operatorul plătește de două ori: o dată panourile, a doua oară branșamentul pe care oferta nu-l avea în preț.",
+      },
+      { t: "h2", text: "Cine semnează, ca dosarul să treacă" },
+      {
+        t: "p",
+        text: "Operatorul verifică coerența. Putere și faze ca în ATR, schemă, protecții, punct de măsură, buletin PRAM, invertorul din dosar și nu altul. Nu este obligat să inventeze o soluție pentru un tablou cu siguranțe din 1978. Proiectarea o face cineva cu atestat ANRE tip A, pe ce este în perete, nu pe o poză de pe internet. Execuția o face cineva cu atestat ANRE tip B, aceeași documentație, nu varianta stabilită la telefon după ce panourile au ajuns.",
+      },
+      {
+        t: "p",
+        text: "Mayer E-Concept, în Sibiu, are ambele atestate, A pentru proiectare și B pentru execuție, și este certificată ISO 9001:2015. În Sibiu și împrejurimi executăm și instalația, inclusiv fotovoltaice și wallbox. Atestatul dă dreptul. ISO nu ține loc de măsurătoare. Nici unul nu înlocuiește tabloul deschis înainte de contract.",
+      },
+      { t: "h2", text: "Cinci verificări înainte de avans" },
+      {
+        t: "ul",
+        items: [
+          "1. Fotografiați tabloul deschis, contorul și branșamentul. Notați monofazat sau trifazat.",
+          "2. Scoateți puterea aprobată din certificatul de racordare sau din factură. Puneți lângă ea puterea invertorului din ofertă. Dacă a doua este mai mare, întâi spor de putere.",
+          "3. Uitați-vă la conductori: cupru sau aluminiu, cleme înnegrite, loc liber pe șină pentru întreruptorul invertorului și pentru un descărcător.",
+          "4. Căutați priza de pământ. Dacă nimeni nu poate arăta electrodul și bara de PE, buletinul PRAM nu are ce confirma.",
+          "5. Cereți ca proiectul, făcut de un proiectant cu atestat ANRE tip A, să spună în scris: tabloul se păstrează, se completează sau se înlocuiește. Înainte de comanda de panouri. Execuția o face cineva cu atestat tip B.",
+        ],
+      },
+      {
+        t: "p",
+        text: "Cine are aceste cinci răspunsuri înainte de avans știe dacă tabloul este o completare sau cheltuiala care lipsea din ofertă. Consultanța inițială este fără obligații. Tabloul îl deschidem înainte să apară în deviz ca „existent, corespunzător“.",
+      },
+      { t: "h2", text: "Întrebări frecvente" },
+      { t: "h3", text: "Trebuie schimbat tabloul electric vechi când instalez panouri fotovoltaice?" },
+      {
+        t: "p",
+        text: "Nu întotdeauna. Se schimbă când nu are loc pentru întreruptorul invertorului, pentru descărcător și pentru măsura cerută de operator, când conductorii sunt de aluminiu oxidat sau subdimensionați pentru un curent care circulă ore în șir, sau când schema nu permite protecția diferențială cerută. Dacă tabloul are șină liberă, conductori de cupru sănătoși și o priză de pământ reală, de multe ori se completează. Concluzia se dă cu ușa deschisă, nu din ofertă.",
+      },
+      { t: "h3", text: "Ce verifică operatorul de distribuție la dosarul de prosumator?" },
+      {
+        t: "p",
+        text: "Concordanța cu ATR-ul: puterea aprobată, monofazat sau trifazat, punctul de delimitare, schema monofilară, protecțiile, contorul — de regulă bidirecțional —, datele invertorului și măsurătorile, inclusiv buletinul PRAM. Certificatul de racordare vine după execuție și după montarea contorului. Ce este în dosar și nu se potrivește cu ce este în perete se întoarce.",
+      },
+      { t: "h3", text: "Când este nevoie de spor de putere sau trecere de la monofazat la trifazat?" },
+      {
+        t: "p",
+        text: "Când puterea invertorului sau a instalației depășește puterea aprobată în ATR și în certificatul de racordare existente, sau când condițiile operatorului nu acceptă injecția pe branșamentul monofazat pe care îl aveți. Sporul de putere și trecerea la trifazat sunt o lucrare de branșament, cu aviz, nu o punte în tablou. Se cer înainte de alegerea invertorului.",
+      },
+      { t: "h3", text: "De ce contează priza de pământ și buletinul PRAM pentru fotovoltaice?" },
+      {
+        t: "p",
+        text: "Descărcătorul și carcasa invertorului descarcă defectul în pământ. Buletinul PRAM măsoară rezistența prizei, continuitatea PE, izolația și declanșarea diferențialului. Fără electrod, sau cu PE întrerupt între tablou și invertor, buletinul nu iese, iar operatorul nu finalizează racordarea. Valoarea admisă nu este un număr universal: o stabilește proiectul, după schema de protecție. Lipsa prizei se vede și fără aparat.",
+      },
+    ],
+  },
   {
     slug: "proiectare-instalatii-electrice",
     title: "Proiectare instalații electrice — Ce trebuie să știi?",
@@ -264,6 +382,7 @@ export async function generateMetadata({
       type: "article",
       locale: "ro_RO",
       siteName: "Mayer E-Concept",
+      ...(post.dateISO ? { publishedTime: post.dateISO } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -285,7 +404,7 @@ export default async function BlogPostPage({
 
   const related = POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
-  const articleLd = {
+  const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
@@ -295,12 +414,31 @@ export default async function BlogPostPage({
     publisher: { "@type": "Organization", name: "Mayer E-Concept" },
     url: `${SITE_URL}/blog/${post.slug}`,
   };
+  if (post.dateISO) {
+    articleLd.datePublished = post.dateISO;
+    articleLd.dateModified = post.dateISO;
+  }
+
+  const jsonLd = post.faqs?.length
+    ? [
+        articleLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : articleLd;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader />
       <main>

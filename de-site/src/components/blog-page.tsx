@@ -5,6 +5,16 @@ import { SectionDivider } from "@/components/section-divider";
 
 export const DE_POSTS = [
   {
+    slug: "pv-anlage-alter-zaehlerschrank-bestandsgebaeude",
+    title: "PV-Anlage am Bestandsgebäude: Wann der alte Zählerschrank zum Kostentreiber wird",
+    date: "17. Dezember 2026",
+    category: "Praxis",
+    excerpt:
+      "PV, Speicher und Wallbox machen aus dem alten Zählerschrank Dauerbetrieb. Dann endet der Bestandsschutz, und es gelten VDE-AR-N 4100 und die TAB — nicht der Stand von damals. Woran Sie den Umbau erkennen, bevor der Vertrag zu ist.",
+    img: "/uploads/pv-wallbox-schema.jpg",
+    readMin: 8,
+  },
+  {
     slug: "elektroplanung-was-sie-wissen-muessen",
     title: "Elektroplanung – Was Sie wissen müssen",
     date: "18. Oktober 2024",
