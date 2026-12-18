@@ -34,7 +34,7 @@ export default function PanouriFotovoltaiceSibiu() {
       serviceType="Sisteme fotovoltaice și stații de încărcare"
       title={["Panouri fotovoltaice și", "stații de încărcare", "în Sibiu."]}
       lead="Sisteme fotovoltaice pentru case și firme și wallbox-uri pentru mașini electrice – dimensionate după consumul tău și legate corect în tablou, cu atestat ANRE."
-      hero={{ src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: panouri fotovoltaice pe acoperiș, invertor și wallbox pentru mașina electrică", pos: "right center" }}
+      hero={{ src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" }}
       quote={{
         text: "Lucru curat, planificare temeinică, procese clare. Asta nu ține de țară, ci de atitudine.",
         who: "Martin Mayer",

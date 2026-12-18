@@ -53,7 +53,7 @@ export default function ElectricianCisnadie() {
         {
           title: "Panouri fotovoltaice",
           text: "Sisteme fotovoltaice dimensionate după consumul tău.",
-          img: { src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: panouri fotovoltaice pe acoperiș, invertor și wallbox", pos: "85% center" },
+          img: { src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" },
           href: "/panouri-fotovoltaice-sibiu",
         },
         {

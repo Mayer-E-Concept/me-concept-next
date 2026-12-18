@@ -37,10 +37,10 @@ const CARDS: Card[] = [
   {
     title: "Fotovoltaice și wallbox",
     text: "Sisteme fotovoltaice și stații de încărcare, legate corect în tablou.",
-    img: "/uploads/pv-wallbox-schema.jpg",
-    alt: "Schemă: panouri fotovoltaice pe acoperiș, invertor și wallbox pentru mașina electrică",
+    img: "/uploads/pv-bestandsgebaeude-hero.jpg",
+    alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș",
     href: "/panouri-fotovoltaice-sibiu",
-    pos: "85% center",
+    pos: "center",
   },
 ];
 

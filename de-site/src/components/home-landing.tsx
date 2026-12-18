@@ -37,10 +37,10 @@ const CARDS: Card[] = [
   {
     title: "Photovoltaik und Wallbox",
     text: "PV-Anlagen und Ladestationen, sauber in die Verteilung eingebunden.",
-    img: "/uploads/pv-wallbox-schema.jpg",
-    alt: "Schema: Photovoltaikmodule auf dem Dach, Wechselrichter und Wallbox für das Elektroauto",
+    img: "/uploads/pv-bestandsgebaeude-hero.jpg",
+    alt: "Bestandsgebäude mit Photovoltaikanlage auf dem Dach",
     href: "/photovoltaik-sibiu",
-    pos: "85% center",
+    pos: "center",
   },
 ];
 

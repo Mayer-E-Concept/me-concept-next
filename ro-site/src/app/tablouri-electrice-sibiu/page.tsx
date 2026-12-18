@@ -53,7 +53,7 @@ export default function TablouriElectriceSibiu() {
         {
           title: "Wallbox și fotovoltaice",
           text: "Pregătim tabloul pentru stația de încărcare și pentru panouri.",
-          img: { src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: panouri fotovoltaice, invertor și wallbox legate la tablou", pos: "85% center" },
+          img: { src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" },
           href: "/statii-de-incarcare-sibiu",
         },
       ]}

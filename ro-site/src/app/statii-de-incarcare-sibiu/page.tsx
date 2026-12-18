@@ -22,7 +22,7 @@ export default function StatiiDeIncarcareSibiu() {
       serviceType="Stații de încărcare pentru mașini electrice"
       title={["Stații de încărcare", "pentru mașina electrică", "în Sibiu."]}
       lead="Montăm wallbox-ul acasă sau la firmă, pe circuit dedicat și cu protecțiile corecte. Verificăm întâi puterea disponibilă și tabloul, ca stația să încarce sigur și fără să sară siguranțele."
-      hero={{ src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: wallbox pentru mașina electrică, legat la tabloul casei și la panourile fotovoltaice", pos: "right center" }}
+      hero={{ src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" }}
       quote={LANDING_QUOTE}
       stats={LANDING_STATS}
       chips={["Atestat ANRE A + B", "ISO 9001:2015", "Elektromeister german", "Sibiu și împrejurimi"]}
@@ -32,7 +32,7 @@ export default function StatiiDeIncarcareSibiu() {
         {
           title: "Wallbox acasă",
           text: "În garaj, pe fațadă sau pe un stâlp în curte. Tragem un circuit dedicat din tablou, cu siguranță și protecție diferențială potrivite pentru încărcarea mașinilor electrice, și punem stația în funcțiune.",
-          img: { src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: wallbox montat lângă casă", pos: "85% center" },
+          img: { src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" },
         },
         {
           title: "Stații pentru firme",
