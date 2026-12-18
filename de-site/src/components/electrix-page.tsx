@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { ProtectedEmail } from "@/components/protected-email";
+import { contactEmail } from "@/lib/contact-email";
 import Image from "next/image";
 import {
   Tag,
@@ -161,7 +163,7 @@ export function ElecTriXPageDe() {
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);
     } catch {
-      setApiError("Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an contact@me-concept.ro.");
+      setApiError("Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an " + contactEmail() + ".");
     } finally {
       setLoading(false);
     }
@@ -579,7 +581,7 @@ export function ElecTriXPageDe() {
             <p style={{ fontFamily: "var(--font-barlow)", fontSize: 15, lineHeight: 1.7, color: "#A9C9CC", marginBottom: 24, maxWidth: "44ch" }}>
               Die kostenlose Testversion steht oben zum direkten Download bereit. Für eine Demo, den Kauf
               einer Lizenz oder allgemeine Fragen antworten wir innerhalb von 24 Stunden an Werktagen — oder schreiben Sie uns direkt an{" "}
-              <a href="mailto:contact@me-concept.ro" style={{ color: "#8FE0E8" }}>contact@me-concept.ro</a>.
+              <ProtectedEmail style={{ color: "#8FE0E8" }} />.
             </p>
             <p style={{ fontFamily: "var(--font-barlow)", fontSize: 13.5, lineHeight: 1.6, color: "#7FA2A6" }}>
               Kompatibel mit Autodesk Revit 2025 und 2026 · Oberfläche EN / DE / RO
