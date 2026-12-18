@@ -8,6 +8,7 @@ const RO_BLOG_SLUGS = [
   "cum-sa-gasesti-un-proiectant-de-instalatii-electrice-potrivit",
 ];
 
+// Sitemap for the Romanian site (me-concept.ro). Blog URLs follow the slugs in app/blog/[slug].
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
 
