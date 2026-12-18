@@ -37,7 +37,7 @@ const POSTS: Post[] = [
     category: "Practică",
     excerpt:
       "Panourile sunt în ofertă, tabloul nu l-a deschis nimeni. La dosarul de prosumator contează puterea din ATR, branșamentul, locul din tablou și buletinul PRAM. Ce se verifică înainte de avans, ca racordarea să nu se blocheze.",
-    img: "/uploads/pv-wallbox-schema.jpg",
+    img: "/uploads/pv-zaehlerschrank-wechselrichter.jpg",
     readMin: 8,
     faqs: [
       {
