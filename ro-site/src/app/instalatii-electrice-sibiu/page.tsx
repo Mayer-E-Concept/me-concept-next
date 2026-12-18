@@ -84,7 +84,7 @@ export default function InstalatiiElectriceSibiu() {
         {
           title: "Fotovoltaice și wallbox",
           text: "Sisteme fotovoltaice și stații de încărcare, legate corect în tablou.",
-          img: { src: "/uploads/pv-wallbox-schema.jpg", alt: "Schemă: panouri fotovoltaice pe acoperiș, invertor și wallbox", pos: "85% center" },
+          img: { src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Clădire existentă cu panouri fotovoltaice pe acoperiș", pos: "center" },
           href: "/panouri-fotovoltaice-sibiu",
         },
       ]}

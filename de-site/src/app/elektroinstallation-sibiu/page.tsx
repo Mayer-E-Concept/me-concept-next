@@ -84,7 +84,7 @@ export default function ElektroinstallationSibiu() {
         {
           title: "Photovoltaik und Wallbox",
           text: "PV-Anlagen und Ladestationen, sauber in die Verteilung eingebunden.",
-          img: { src: "/uploads/pv-wallbox-schema.jpg", alt: "Schema: Photovoltaikmodule auf dem Dach, Wechselrichter und Wallbox", pos: "85% center" },
+          img: { src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Bestandsgebäude mit Photovoltaikanlage auf dem Dach", pos: "center" },
           href: "/photovoltaik-sibiu",
         },
       ]}

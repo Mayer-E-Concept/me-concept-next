@@ -7,7 +7,7 @@ const PATH = "/photovoltaik-sibiu";
 const TITLE = "Photovoltaik und Wallbox in Sibiu | Montage mit ANRE-Attest | ME-Concept";
 const DESCRIPTION =
   "Photovoltaikanlagen für Häuser und Firmen und Ladestationen für Elektroautos in Sibiu und Umgebung. Nach Ihrem Verbrauch ausgelegt und sauber in die Verteilung eingebunden. ANRE-Attest, ISO 9001:2015.";
-const OG_IMAGE = `${SITE_URL}/uploads/pv-wallbox-schema.jpg`;
+const OG_IMAGE = `${SITE_URL}/uploads/pv-bestandsgebaeude-hero.jpg`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
-    images: [{ url: OG_IMAGE, alt: "Schema einer Photovoltaikanlage mit Wallbox" }],
+    images: [{ url: OG_IMAGE, alt: "Bestandsgebäude mit Photovoltaikanlage auf dem Dach" }],
     type: "website",
     locale: "de_DE",
     siteName: "Mayer E-Concept",
@@ -35,7 +35,7 @@ export default function PhotovoltaikSibiu() {
       serviceType="Photovoltaikanlagen und Ladestationen"
       title={["Photovoltaik und", "Ladestationen", "in Sibiu."]}
       lead="Photovoltaikanlagen für Häuser und Firmen und Wallboxen für Elektroautos. Nach Ihrem Verbrauch ausgelegt und sauber in die Verteilung eingebunden, mit ANRE-Attest."
-      hero={{ src: "/uploads/pv-wallbox-schema.jpg", alt: "Schema: Photovoltaikmodule auf dem Dach, Wechselrichter und Wallbox für das Elektroauto", pos: "right center" }}
+      hero={{ src: "/uploads/pv-bestandsgebaeude-hero.jpg", alt: "Bestandsgebäude mit Photovoltaikanlage auf dem Dach", pos: "center" }}
       quote={{
         text: "Saubere Arbeit, durchdachte Planung, klare Abläufe. Das ist keine Frage des Landes, sondern der Haltung.",
         who: "Martin Mayer",
