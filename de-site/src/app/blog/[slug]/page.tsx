@@ -37,7 +37,7 @@ const POSTS: Post[] = [
     category: "Praxis",
     excerpt:
       "PV, Speicher und Wallbox machen aus dem alten Zählerschrank Dauerbetrieb. Dann endet der Bestandsschutz, und es gelten VDE-AR-N 4100 und die TAB — nicht der Stand von damals. Woran Sie den Umbau erkennen, bevor der Vertrag zu ist.",
-    img: "/uploads/pv-wallbox-schema.jpg",
+    img: "/uploads/pv-zaehlerschrank-wechselrichter.jpg",
     readMin: 8,
     faqs: [
       {
