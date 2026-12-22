@@ -41,6 +41,46 @@ const securityHeaders = [
   },
 ];
 
+const passViewerHeaders = [
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "X-Frame-Options",
+    value: "DENY",
+  },
+  {
+    key: "Referrer-Policy",
+    value: "no-referrer",
+  },
+  {
+    key: "X-Robots-Tag",
+    value: "noindex, nofollow",
+  },
+  {
+    key: "Cache-Control",
+    value: "no-store",
+  },
+  {
+    key: "Content-Security-Policy",
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "connect-src 'self' https://xzsrfsesvgjosmqvqfjz.supabase.co",
+      "base-uri 'self'",
+      "form-action 'none'",
+      "frame-ancestors 'none'",
+    ].join("; "),
+  },
+];
+
 const nextConfig: NextConfig = {
   // Permite testarea pe alt dispozitiv din rețeaua locală (ex. telefon) în timpul
   // `next dev` — implicit Next.js respinge cererile pentru asset-urile de dev
@@ -56,11 +96,31 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/pass",
+        destination: "/pass/index.html",
+      },
+      {
+        source: "/pass/",
+        destination: "/pass/index.html",
+      },
+    ];
+  },
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: "/((?!pass(?:/|$)).*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/pass",
+        headers: passViewerHeaders,
+      },
+      {
+        source: "/pass/:path*",
+        headers: passViewerHeaders,
       },
     ];
   },

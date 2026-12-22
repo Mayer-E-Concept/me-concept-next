@@ -7,13 +7,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/pass", "/pass/"],
       },
       // KI-Suchdienste ausdrücklich zulassen, damit die Firma auch dort gefunden wird
       {
         userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot"],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/pass", "/pass/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

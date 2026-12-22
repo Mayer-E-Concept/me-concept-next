@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="color-scheme" content="light dark" />
+<title>Passbox — Fahrzeugpass</title>
+<style>
+  :root {
+    --petrol: #12616e;
+    --petrol-deep: #0b414a;
+    --petrol-soft: rgba(18, 97, 110, 0.10);
+    --bg: #f3f6f7;
+    --card: #ffffff;
+    --card-border: rgba(15, 23, 42, 0.07);
+    --text: #0f172a;
+    --muted: #64748b;
+    --ok: #15803d;
+    --ok-bg: rgba(21, 128, 61, 0.12);
+    --warn: #b45309;
+    --warn-bg: rgba(217, 119, 6, 0.14);
+    --bad: #b91c1c;
+    --bad-bg: rgba(220, 38, 38, 0.12);
+    --muted-bg: rgba(100, 116, 139, 0.14);
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1114;
+      --card: #131c21;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --petrol-soft: rgba(29, 146, 165, 0.18);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.15);
+      --muted-bg: rgba(148, 163, 184, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--petrol);
+  }
+  @media (prefers-color-scheme: dark) {
+    .brand-chip { color: #56c2d3; }
+  }
+  .brand-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--petrol), var(--petrol-deep));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(18, 97, 110, 0.25);
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .lang-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--petrol);
+    color: #fff;
+  }
+  .app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .app-bar-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .app-bar-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 13.5px;
+    margin-bottom: 1px;
+  }
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--petrol);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .open-btn:active { transform: scale(0.98); }
+  .open-btn:hover { opacity: 0.92; }
+  .app-hint {
+    display: none;
+    margin: -4px 0 12px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--petrol-soft);
+    color: var(--text);
+    font-size: 12.5px;
+  }
+  .app-hint.show { display: block; }
+  .hero {
+    background: linear-gradient(135deg, #12616e 0%, #0b414a 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: 0 10px 28px rgba(18, 97, 110, 0.24);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .hero-title {
+    font-size: 23px;
+    font-weight: 800;
+    margin: 8px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .plate {
+    display: inline-flex;
+    align-items: stretch;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #111827;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.05em;
+    height: 36px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .plate-eu {
+    background: #003399;
+    color: #ffffff;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+  }
+  .plate-num {
+    padding: 0 12px;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .meta {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(4px);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 14px;
+    box-shadow: var(--shadow);
+  }
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .doc-title {
+    font-size: 16.5px;
+    font-weight: 750;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.muted { background: var(--muted-bg); color: var(--muted); }
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 14px;
+    margin: 12px 0 0;
+    font-size: 13.5px;
+  }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .thumb-btn {
+    padding: 0;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(128, 128, 128, 0.08);
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+  }
+  .thumb-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+  .state {
+    text-align: center;
+    padding: 44px 20px;
+  }
+  .state-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--petrol-soft);
+    color: var(--petrol);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .state-icon { color: #56c2d3; }
+  }
+  .state h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 750;
+  }
+  .state p {
+    margin: 0 auto;
+    max-width: 380px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .retry-btn {
+    margin-top: 16px;
+    background: var(--petrol);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid var(--petrol-soft);
+    border-top-color: var(--petrol);
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 8px;
+  }
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.90);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  .modal-close {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-chip">
+      <span class="brand-dot">P</span>
+      <span>PASSBOX</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="ro">RO</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <div id="app-bar-wrap" style="display:none;">
+    <div class="app-bar">
+      <div class="app-bar-text">
+        <strong id="ab-title"></strong>
+        <span id="ab-sub"></span>
+      </div>
+      <a id="open-app-btn" class="open-btn" href="#"></a>
+    </div>
+    <div id="app-hint" class="app-hint"></div>
+  </div>
+
+  <main id="app">
+    <div class="card state">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="st-title">Passbox</h2>
+      <p id="st-msg">…</p>
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <button type="button" id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+  <img id="modal-img" alt="" />
+</div>
+
+<script>
+(function() {
+  var API_DATA_BASE = "https://xzsrfsesvgjosmqvqfjz.supabase.co/functions/v1/temp-pass/data/";
+
+  var STRINGS = {
+    de: {
+      pageTitle: "Passbox — Fahrzeugpass",
+      vehiclePass: "Fahrzeugpass",
+      loading: "Entschlüssele Fahrzeugpass…",
+      missingKey: "Ungültiger Link",
+      missingKeyMsg: "Der Entschlüsselungsschlüssel oder die Pass-ID fehlt in diesem Link.",
+      gone: "Fahrzeugpass abgelaufen",
+      goneMsg: "Dieser temporäre Fahrzeugpass ist abgelaufen, wurde widerrufen oder bereits einmal geöffnet.",
+      paused: "Freigabe pausiert",
+      pausedMsg: "Diese Fahrzeug-Freigabe wurde vom Besitzer vorübergehend pausiert.",
+      err: "Fehler beim Entschlüsseln",
+      errMsg: "Der Fahrzeugpass konnte nicht geladen oder entschlüsselt werden.",
+      retry: "Erneut versuchen",
+      vin: "FIN / VIN",
+      expires: "Gültig bis",
+      docNo: "Nr.",
+      insurer: "Versicherer",
+      valid: "Gültig",
+      soon: "Bald fällig",
+      expired: "Abgelaufen",
+      unknown: "Hinterlegt",
+      oneView: "Nach 1× Öffnen gelöscht",
+      remaining: "Gültig noch",
+      unlimited: "Unbegrenzt aktiv",
+      noDocs: "Keine Dokumente enthalten.",
+      openInApp: "In Passbox öffnen",
+      appBarTitle: "Passbox-App installiert?",
+      appBarSub: "Direkt als Offline-Karte übernehmen",
+      appHint: "Passbox nicht installiert? Kein Problem — alle freigegebenen Papiere siehst du direkt hier im Browser.",
+      e2e: "Ende-zu-Ende-verschlüsselt (AES-256-GCM) · Der Schlüssel bleibt in deinem Browser · Passbox"
+    },
+    ro: {
+      pageTitle: "Passbox — Pașaport auto",
+      vehiclePass: "Pașaport auto",
+      loading: "Se decriptează pașaportul auto…",
+      missingKey: "Link invalid",
+      missingKeyMsg: "Cheia de decriptare sau ID-ul pașaportului lipsește din acest link.",
+      gone: "Pașaport auto expirat",
+      goneMsg: "Acest pașaport auto temporar a expirat, a fost revocat sau a fost deja deschis o dată.",
+      paused: "Partajare pusă pe pauză",
+      pausedMsg: "Această partajare auto a fost pusă temporar pe pauză de proprietar.",
+      err: "Eroare de decriptare",
+      errMsg: "Pașaportul auto nu a putut fi încărcat sau decriptat.",
+      retry: "Încearcă din nou",
+      vin: "Serie șasiu (VIN)",
+      expires: "Valabil până la",
+      docNo: "Nr.",
+      insurer: "Asigurător",
+      valid: "Valabil",
+      soon: "Scadent curând",
+      expired: "Expirat",
+      unknown: "Salvat",
+      oneView: "Șters după 1 vizualizare",
+      remaining: "Valabil încă",
+      unlimited: "Activ fără limită",
+      noDocs: "Nu există documente incluse.",
+      openInApp: "Deschide în Passbox",
+      appBarTitle: "Ai aplicația Passbox?",
+      appBarSub: "Salvează direct ca fișă offline",
+      appHint: "Nu ai Passbox instalat? Nicio problemă — poți vedea toate documentele direct aici, în browser.",
+      e2e: "Criptat end-to-end (AES-256-GCM) · Cheia rămâne în browserul tău · Passbox"
+    },
+    en: {
+      pageTitle: "Passbox — Vehicle Pass",
+      vehiclePass: "Vehicle Pass",
+      loading: "Decrypting vehicle pass…",
+      missingKey: "Invalid link",
+      missingKeyMsg: "The decryption key or pass ID is missing from this link.",
+      gone: "Vehicle pass expired",
+      goneMsg: "This temporary vehicle pass has expired, been revoked, or was already viewed once.",
+      paused: "Share paused",
+      pausedMsg: "This vehicle share has been temporarily paused by the owner.",
+      err: "Decryption error",
+      errMsg: "Could not load or decrypt this vehicle pass.",
+      retry: "Try again",
+      vin: "VIN",
+      expires: "Valid until",
+      docNo: "No.",
+      insurer: "Insurer",
+      valid: "Valid",
+      soon: "Due soon",
+      expired: "Expired",
+      unknown: "Saved",
+      oneView: "Deleted after 1 view",
+      remaining: "Valid for",
+      unlimited: "Active until revoked",
+      noDocs: "No documents included.",
+      openInApp: "Open in Passbox",
+      appBarTitle: "Have the Passbox app?",
+      appBarSub: "Save directly as an offline card",
+      appHint: "Don't have Passbox installed? No problem — all shared documents are available right here in your browser.",
+      e2e: "End-to-end encrypted (AES-256-GCM) · Key stays in your browser · Passbox"
+    }
+  };
+
+  function detectLang() {
+    try {
+      var saved = sessionStorage.getItem("passbox_lang");
+      if (saved && STRINGS[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || "de").slice(0, 2).toLowerCase();
+    return STRINGS[nav] ? nav : "en";
+  }
+
+  var currentLang = detectLang();
+  var T = STRINGS[currentLang];
+  var state = { kind: "loading", data: null, env: null, passId: null, keyStr: null };
+  var timerId = null;
+
+  var appEl = document.getElementById("app");
+  var appBarWrap = document.getElementById("app-bar-wrap");
+  var abTitle = document.getElementById("ab-title");
+  var abSub = document.getElementById("ab-sub");
+  var openAppBtn = document.getElementById("open-app-btn");
+  var appHint = document.getElementById("app-hint");
+  var modalEl = document.getElementById("modal");
+  var modalImg = document.getElementById("modal-img");
+  var modalClose = document.getElementById("modal-close");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function b64uToBytes(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function updateLangButtons() {
+    document.documentElement.lang = currentLang;
+    document.title = T.pageTitle;
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === currentLang);
+    }
+    abTitle.textContent = T.appBarTitle;
+    abSub.textContent = T.appBarSub;
+    openAppBtn.textContent = T.openInApp;
+    appHint.textContent = T.appHint;
+  }
+
+  function renderStateCard(icon, title, msg, allowRetry) {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    var html = '<div class="card state">';
+    html += '<div class="state-icon" aria-hidden="true">' + icon + '</div>';
+    html += '<h2>' + esc(title) + '</h2>';
+    html += '<p>' + esc(msg) + '</p>';
+    if (allowRetry) {
+      html += '<button type="button" class="retry-btn" id="retry-btn">' + esc(T.retry) + '</button>';
+    }
+    html += '</div><div class="footer">' + esc(T.e2e) + '</div>';
+    appEl.innerHTML = html;
+    var rb = document.getElementById("retry-btn");
+    if (rb) rb.addEventListener("click", loadPass);
+  }
+
+  function renderPass(data, env) {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    var vehicleName = data.vehicleName || (data.vehicle && data.vehicle.name) || data.plate || T.vehiclePass;
+    var plate = data.plate || (data.vehicle && data.vehicle.plate) || "";
+    var plateCountry = data.plateCountry || (data.vehicle && data.vehicle.plateCountry) || "EU";
+    var vin = data.vin || (data.vehicle && data.vehicle.vin) || "";
+    var oneView = env.max_views === 1 || env.oneView === true;
+    var expiresAt = env.expires_at || env.expiresAt || null;
+
+    var html = '<section class="hero">';
+    html += '<div class="hero-top"><span>' + esc(T.vehiclePass) + '</span><span>' + esc(oneView ? T.oneView : '') + '</span></div>';
+    html += '<div class="hero-title">' + esc(vehicleName) + '</div>';
+    if (plate) {
+      html += '<div class="plate"><span class="plate-eu">' + esc(plateCountry) + '</span><span class="plate-num">' + esc(plate) + '</span></div>';
+    }
+    html += '<div class="meta">';
+    if (vin) html += '<span class="pill">' + esc(T.vin) + ': ' + esc(vin) + '</span>';
+    html += '<span class="pill" id="countdown"></span>';
+    html += '</div></section>';
+
+    var docs = Array.isArray(data.documents) ? data.documents : [];
+    if (docs.length === 0) {
+      html += '<div class="card"><p style="margin:0;color:var(--muted);font-size:14px;">' + esc(T.noDocs) + '</p></div>';
+    } else {
+      docs.forEach(function(doc) {
+        var st = doc.status || "unknown";
+        var cls = st === "valid" ? "ok" : (st === "soon" ? "warn" : (st === "expired" ? "bad" : "muted"));
+        var label = T[st] || T.unknown;
+        html += '<article class="card">';
+        html += '<div class="doc-head"><div class="doc-title">' + esc(doc.title) + '</div><span class="badge ' + cls + '">' + esc(label) + '</span></div>';
+        if (doc.expiryDate || doc.documentNumber || doc.insurerName) {
+          html += '<dl class="kv">';
+          if (doc.expiryDate) html += '<dt>' + esc(T.expires) + '</dt><dd>' + esc(doc.expiryDate) + '</dd>';
+          if (doc.documentNumber) html += '<dt>' + esc(T.docNo) + '</dt><dd>' + esc(doc.documentNumber) + '</dd>';
+          if (doc.insurerName) html += '<dt>' + esc(T.insurer) + '</dt><dd>' + esc(doc.insurerName) + '</dd>';
+          html += '</dl>';
+        }
+        if (Array.isArray(doc.images) && doc.images.length) {
+          html += '<div class="thumbs">';
+          doc.images.forEach(function(b64, idx) {
+            var src = b64.indexOf("data:") === 0 ? b64 : ("data:image/jpeg;base64," + b64);
+            html += '<button type="button" class="thumb-btn" data-img-src="' + esc(src) + '" aria-label="' + esc(doc.title) + ' ' + (idx + 1) + '">';
+            html += '<img src="' + src + '" alt="' + esc(doc.title) + '" loading="lazy" />';
+            html += '</button>';
+          });
+          html += '</div>';
+        }
+        html += '</article>';
+      });
+    }
+
+    html += '<div class="footer">' + esc(T.e2e) + '</div>';
+    appEl.innerHTML = html;
+
+    var thumbs = appEl.querySelectorAll(".thumb-btn");
+    for (var i = 0; i < thumbs.length; i++) {
+      thumbs[i].addEventListener("click", function() {
+        modalImg.src = this.getAttribute("data-img-src");
+        modalEl.classList.add("open");
+      });
+    }
+
+    var el = document.getElementById("countdown");
+    if (!expiresAt || env.unlimited === true) {
+      if (el) el.textContent = T.unlimited;
+      return;
+    }
+
+    var expMs = new Date(expiresAt).getTime();
+    function tick() {
+      var diff = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
+      var cEl = document.getElementById("countdown");
+      if (!cEl) return;
+      if (diff <= 0) { cEl.textContent = T.expired; return; }
+      var d = Math.floor(diff / 86400);
+      var h = Math.floor((diff % 86400) / 3600);
+      var m = Math.floor((diff % 3600) / 60);
+      var s = diff % 60;
+      var parts = d > 0 ? (d + "d " + h + "h") : (h > 0 ? (h + "h " + m + "m") : (m + ":" + String(s).padStart(2, "0")));
+      cEl.textContent = T.remaining + " " + parts;
+    }
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function renderCurrent() {
+    updateLangButtons();
+    if (state.kind === "ready") {
+      renderPass(state.data, state.env);
+    } else if (state.kind === "loading") {
+      appEl.innerHTML = '<div class="card state"><div class="spinner" aria-hidden="true"></div><h2>Passbox</h2><p>' + esc(T.loading) + '</p></div>';
+    } else if (state.kind === "missing") {
+      renderStateCard("&#128279;", T.missingKey, T.missingKeyMsg, false);
+    } else if (state.kind === "paused") {
+      renderStateCard("&#9208;", T.paused, T.pausedMsg, true);
+    } else if (state.kind === "gone") {
+      renderStateCard("&#9200;", T.gone, T.goneMsg, false);
+    } else {
+      renderStateCard("&#9888;", T.err, T.errMsg, true);
+    }
+  }
+
+  function closeModal() {
+    modalEl.classList.remove("open");
+    modalImg.removeAttribute("src");
+  }
+  modalClose.addEventListener("click", closeModal);
+  modalEl.addEventListener("click", function(e) { if (e.target === modalEl) closeModal(); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeModal(); });
+
+  var langBtns = document.querySelectorAll(".lang-btn");
+  for (var i = 0; i < langBtns.length; i++) {
+    langBtns[i].addEventListener("click", function() {
+      var l = this.getAttribute("data-lang");
+      if (!STRINGS[l]) return;
+      currentLang = l;
+      T = STRINGS[l];
+      try { sessionStorage.setItem("passbox_lang", l); } catch (e) {}
+      renderCurrent();
+    });
+  }
+
+  function extractParams() {
+    var search = new URLSearchParams(window.location.search);
+    var id = search.get("id");
+    if (!id) {
+      var m = window.location.pathname.match(//pass/([0-9a-f-]{36})/?$/i);
+      if (m) id = m[1];
+    }
+    var hash = (window.location.hash || "").replace(/^#/, "");
+    var hParams = new URLSearchParams(hash);
+    var keyStr = hParams.get("k");
+    return { id: id, keyStr: keyStr };
+  }
+
+  function loadPass() {
+    var p = extractParams();
+    state.passId = p.id;
+    state.keyStr = p.keyStr;
+
+    if (!p.id || !p.keyStr) {
+      appBarWrap.style.display = "none";
+      state.kind = "missing";
+      renderCurrent();
+      return;
+    }
+
+    var deepLink = "passbox://pass?id=" + encodeURIComponent(p.id) + "#k=" + encodeURIComponent(p.keyStr);
+    openAppBtn.setAttribute("href", deepLink);
+    openAppBtn.onclick = function() {
+      appHint.classList.remove("show");
+      var started = Date.now();
+      setTimeout(function() {
+        if (!document.hidden && Date.now() - started < 2200) {
+          appHint.classList.add("show");
+        }
+      }, 1200);
+    };
+    appBarWrap.style.display = "block";
+
+    state.kind = "loading";
+    renderCurrent();
+
+    fetch(API_DATA_BASE + encodeURIComponent(p.id), { cache: "no-store" })
+      .then(function(r) {
+        if (r.status === 423) { state.kind = "paused"; renderCurrent(); return null; }
+        if (r.status === 404 || r.status === 410) { state.kind = "gone"; renderCurrent(); return null; }
+        if (!r.ok) { state.kind = "err"; renderCurrent(); return null; }
+        return r.json();
+      })
+      .then(function(env) {
+        if (!env) return;
+        if (env.paused === true) { state.kind = "paused"; renderCurrent(); return; }
+        var keyBytes = b64uToBytes(p.keyStr);
+        var ivBytes = b64uToBytes(env.iv);
+        var cipherBytes = b64uToBytes(env.ciphertext);
+        return crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"])
+          .then(function(k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: ivBytes }, k, cipherBytes); })
+          .then(function(plainBuf) {
+            state.data = JSON.parse(new TextDecoder().decode(plainBuf));
+            state.env = env;
+            state.kind = "ready";
+            renderCurrent();
+          });
+      })
+      .catch(function() {
+        state.kind = "err";
+        renderCurrent();
+      });
+  }
+
+  updateLangButtons();
+  loadPass();
+})();
+</script>
+</body>
+</html>
