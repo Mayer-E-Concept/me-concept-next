@@ -724,7 +724,7 @@
     var search = new URLSearchParams(window.location.search);
     var id = search.get("id");
     if (!id) {
-      var m = window.location.pathname.match(//pass/([0-9a-f-]{36})/?$/i);
+      var m = window.location.pathname.match(/\/pass\/([0-9a-f-]{36})\/?$/i);
       if (m) id = m[1];
     }
     var hash = (window.location.hash || "").replace(/^#/, "");
