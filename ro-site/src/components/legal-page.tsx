@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { withProtectedEmail } from "@/components/protected-email-text";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -21,6 +22,8 @@ interface LegalPageProps {
     phone?: string;
   };
 }
+
+const LINK = { color: "#8FE0E8", textDecoration: "none" };
 
 export function LegalPage({ title, lastUpdated, sections, contactInfo }: LegalPageProps) {
   return (
@@ -116,7 +119,7 @@ export function LegalPage({ title, lastUpdated, sections, contactInfo }: LegalPa
                     }}
                   >
                     {section.content.map((item, j) => (
-                      <li key={j}>{item}</li>
+                      <li key={j}>{withProtectedEmail(item, LINK)}</li>
                     ))}
                   </ul>
                 ) : (
@@ -128,7 +131,7 @@ export function LegalPage({ title, lastUpdated, sections, contactInfo }: LegalPa
                       color: "#A9C9CC",
                     }}
                   >
-                    {section.content}
+                    {withProtectedEmail(section.content, LINK)}
                   </p>
                 )}
                 {section.subsections?.map((sub, j) => (
@@ -153,7 +156,7 @@ export function LegalPage({ title, lastUpdated, sections, contactInfo }: LegalPa
                         color: "#A9C9CC",
                       }}
                     >
-                      {sub.content}
+                      {withProtectedEmail(sub.content, LINK)}
                     </p>
                   </div>
                 ))}
@@ -197,7 +200,7 @@ export function LegalPage({ title, lastUpdated, sections, contactInfo }: LegalPa
                   <span>{contactInfo.address}</span>
                   <span>{contactInfo.country}</span>
                   <a href={contactInfo.website} style={{ color: "#8FE0E8", textDecoration: "none" }}>{contactInfo.website}</a>
-                  <a href={`mailto:${contactInfo.email}`} style={{ color: "#8FE0E8", textDecoration: "none" }}>{contactInfo.email}</a>
+                  {withProtectedEmail(contactInfo.email, LINK)}
                   {contactInfo.phone && <span>{contactInfo.phone}</span>}
                 </div>
               </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeaderDe } from "@/components/site-header";
 import { SiteFooterDe } from "@/components/site-footer";
+import { ProtectedEmail } from "@/components/protected-email";
 
 export const metadata: Metadata = {
   title: "Impressum — Mayer E-Concept",
@@ -110,7 +111,7 @@ export default function ImpressumPage() {
                 <span>Telefon: </span>
                 <a href="tel:+40752099791" style={{ color: "#F2FBFC", textDecoration: "none" }}>+40 752 099 791</a><br />
                 <span>E-Mail: </span>
-                <a href="mailto:contact@me-concept.ro" style={{ color: "#8FE0E8", textDecoration: "none" }}>contact@me-concept.ro</a><br />
+                <ProtectedEmail style={{ color: "#8FE0E8", textDecoration: "none" }} /><br />
                 <span>Website: </span>
                 <a href="https://me-concept.de" style={{ color: "#8FE0E8", textDecoration: "none" }}>https://me-concept.de</a>
               </div>
