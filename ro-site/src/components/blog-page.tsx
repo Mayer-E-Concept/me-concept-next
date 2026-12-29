@@ -11,7 +11,8 @@ const POSTS = [
     category: "Ghid",
     excerpt:
       "Ce include partea electrică a dosarului e-MOVE RO: ATR, post de transformare, încărcare, fotovoltaice și stocare. Compară SM1, SM2 și SM3.",
-    img: "/uploads/pv-wallbox-schema.jpg",
+    img: "/uploads/e-move-ro-ladepark-foto.jpg",
+    imgAlt: "Parc de încărcare cu stații DC, carport fotovoltaic, stocare și post de transformare",
   },
   {
     slug: "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
@@ -206,7 +207,7 @@ export function BlogPage() {
                 <div style={{ aspectRatio: "16/9", overflow: "hidden" }}>
                   <Image
                     src={post.img}
-                    alt={post.title}
+                    alt={post.imgAlt ?? post.title}
                     width={600}
                     height={340}
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
