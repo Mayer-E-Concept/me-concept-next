@@ -27,6 +27,8 @@ interface Post {
   category: string;
   excerpt: string;
   img: string;
+  /** Text alternativ pentru copertă, hero și Open Graph. Implicit, titlul. */
+  imgAlt?: string;
   readMin: number;
   blocks: Block[];
   /** FAQ vizibil, emis și ca FAQPage pentru motoarele de răspuns. */
@@ -82,7 +84,8 @@ const POSTS: Post[] = [
     category: "Ghid",
     excerpt:
       "Ce include partea electrică a dosarului e-MOVE RO: ATR, post de transformare, încărcare, fotovoltaice și stocare. Compară SM1, SM2 și SM3.",
-    img: "/uploads/pv-wallbox-schema.jpg",
+    img: "/uploads/e-move-ro-ladepark-foto.jpg",
+    imgAlt: "Parc de încărcare cu stații DC, carport fotovoltaic, stocare și post de transformare",
     readMin: 11,
     faqs: [
       {
@@ -762,7 +765,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/blog/${post.slug}`,
-      images: [{ url: `${baseUrl}${post.img}`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: `${baseUrl}${post.img}`, width: 1200, height: 630, alt: post.imgAlt ?? post.title }],
       type: "article",
       locale: "ro_RO",
       siteName: "Mayer E-Concept",
@@ -971,7 +974,7 @@ export default async function BlogPostPage({
             >
               <Image
                 src={post.img}
-                alt={post.title}
+                alt={post.imgAlt ?? post.title}
                 width={1240}
                 height={420}
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
