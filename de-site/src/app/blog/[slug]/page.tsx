@@ -952,12 +952,12 @@ export default async function BlogPostPageDe({
           >
             <style>{`
               @media (max-width: 900px) {
-                .article-layout-de { grid-template-columns: 1fr !important; }
+                .article-layout-de { grid-template-columns: minmax(0, 1fr) !important; }
               }
             `}</style>
 
             {/* Main article */}
-            <article>
+            <article style={{ minWidth: 0, maxWidth: "100%" }}>
               {post.blocks.map((block, i) => {
                 if (block.t === "p") {
                   return (
@@ -1003,7 +1003,7 @@ export default async function BlogPostPageDe({
                 }
                 if (block.t === "table") {
                   return (
-                    <figure key={i} style={{ margin: "0 0 28px", overflowX: "auto" }}>
+                    <figure key={i} style={{ margin: "0 0 28px", maxWidth: "100%", overflowX: "auto" }}>
                       <table
                         style={{
                           width: "100%",
