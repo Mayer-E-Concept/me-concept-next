@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 const RO_BLOG_SLUGS = [
+  "e-move-ro-proiect-tehnic-instalatii-electrice",
   "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
   "proiectare-instalatii-electrice",
   "avantajele-colaborarii-cu-un-proiectant-local",

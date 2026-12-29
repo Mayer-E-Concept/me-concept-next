@@ -5,6 +5,15 @@ import { SectionDivider } from "@/components/section-divider";
 
 const POSTS = [
   {
+    slug: "e-move-ro-proiect-tehnic-instalatii-electrice",
+    title: "e-MOVE RO: proiect tehnic, ATR, încărcare, PV și stocare",
+    date: "29 decembrie 2026",
+    category: "Ghid",
+    excerpt:
+      "Ce include partea electrică a dosarului e-MOVE RO: ATR, post de transformare, încărcare, fotovoltaice și stocare. Compară SM1, SM2 și SM3.",
+    img: "/uploads/pv-wallbox-schema.jpg",
+  },
+  {
     slug: "panouri-fotovoltaice-tablou-electric-vechi-prosumator",
     title: "Panouri fotovoltaice pe o clădire existentă: când devine tabloul electric vechi o cheltuială neprevăzută",
     date: "17 decembrie 2026",
