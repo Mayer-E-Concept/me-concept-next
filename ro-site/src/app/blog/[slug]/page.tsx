@@ -81,6 +81,7 @@ const POSTS: Post[] = [
     date: "29 decembrie 2026",
     dateISO: "2026-12-29",
     updated: "Actualizat: 29.12.2026",
+    // Production redeploy marker, 2026-12-29.
     category: "Ghid",
     excerpt:
       "Ce include partea electrică a dosarului e-MOVE RO: ATR, post de transformare, încărcare, fotovoltaice și stocare. Compară SM1, SM2 și SM3.",
