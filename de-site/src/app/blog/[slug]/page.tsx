@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,39 @@ type Block =
   | { t: "h2"; text: string }
   | { t: "h3"; text: string }
   | { t: "ul"; items: string[] }
-  | { t: "callout"; text: string };
+  | { t: "callout"; text: string }
+  | { t: "table"; caption?: string; headers: string[]; rows: string[][] };
+
+/** Markdown-Links [Text](url) in Absätzen, Listen, Tabellen und Callouts. */
+function RichText({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = re.exec(text))) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const href = match[2];
+    const label = match[1];
+    const style = { color: "#8FE0E8", textDecoration: "underline" as const };
+    if (href.startsWith("/")) {
+      nodes.push(
+        <Link key={key++} href={href} style={style}>
+          {label}
+        </Link>,
+      );
+    } else {
+      nodes.push(
+        <a key={key++} href={href} target="_blank" rel="noopener noreferrer" style={style}>
+          {label}
+        </a>,
+      );
+    }
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+}
 
 interface Post {
   slug: string;
@@ -22,6 +55,7 @@ interface Post {
   category: string;
   excerpt: string;
   img: string;
+  imgAlt?: string;
   readMin: number;
   blocks: Block[];
   /** Sichtbare FAQ, zusätzlich als FAQPage für Answer Engines. */
@@ -29,6 +63,335 @@ interface Post {
 }
 
 const POSTS: Post[] = [
+  {
+    slug: "geig-2027-mehrfamilienhaus-stellplaetze",
+    title: "GEIG 2027 im Mehrfamilienhaus: Wie viele Stellplätze bei Neubau und Sanierung vorbereitet werden müssen",
+    date: "29. Dezember 2026",
+    dateISO: "2026-12-29",
+    category: "Praxis",
+    excerpt:
+      "GEIG 2027: Ab vier Stellplätzen müssen Wohnhäuser Ladeinfrastruktur vorbereiten. Rechenbeispiele für Neubau und Sanierung im Mehrfamilienhaus.",
+    img: "/uploads/geig-tiefgarage-wallbox-foto.jpg",
+    imgAlt:
+      "Tiefgarage eines Mehrfamilienhauses mit Wallboxen, Kabeltrasse und vorbereiteten Stellplätzen",
+    readMin: 11,
+    faqs: [
+      {
+        q: "Ab wann gilt das neue GEIG?",
+        a: "Die geänderten Vorschriften treten am 1. Januar 2027 in Kraft. Sie wurden bereits am 28. Juli 2026 im Bundesgesetzblatt verkündet. Wurde der Bauantrag oder die Bauanzeige bis einschließlich 31. Dezember 2026 gestellt, gelten für Neubau und größere Renovierung weiterhin die bisherigen Anforderungen der §§ 6 bis 9 GEIG. Bei verfahrensfreien Vorhaben zählt der Beginn der Bauausführung.",
+      },
+      {
+        q: "Braucht ab 2027 jeder Stellplatz im Mehrfamilienhaus eine Wallbox?",
+        a: "Nein. Bei einem neuen Wohngebäude mit mehr als drei Stellplätzen muss mindestens die Hälfte der Stellplätze vorverkabelt werden, die übrigen brauchen Leitungsinfrastruktur, etwa Leerrohre. Zusätzlich ist mindestens ein Ladepunkt vorgeschrieben. Bei einer größeren Renovierung eines Wohngebäudes gelten dieselben Vorgaben für Vorverkabelung und Leitungsinfrastruktur, ein Ladepunkt ist dort nicht vorgeschrieben.",
+      },
+      {
+        q: "Muss eine WEG in einer bestehenden Tiefgarage ohne Sanierung nachrüsten?",
+        a: "Nein. Für bestehende Wohngebäude sieht das GEIG keine allgemeine Nachrüstpflicht vor. Die Pflichten entstehen bei einer größeren Renovierung, wenn mehr als 25 Prozent der Gebäudehülle renoviert werden und die Arbeiten den Parkplatz oder die elektrische Infrastruktur umfassen. Einzelne Wohnungseigentümer können unabhängig davon nach § 20 WEG angemessene bauliche Veränderungen zum Laden verlangen.",
+      },
+      {
+        q: "Wann entfällt die Pflicht bei einer Sanierung wegen zu hoher Kosten?",
+        a: "Ab 2027 entfallen die Pflichten bei einer größeren Renovierung, wenn die Kosten für Lade- und Leitungsinfrastruktur mehr als 10 Prozent der Gesamtkosten der größeren Renovierung betragen. Bis Ende 2026 liegt diese Grenze bei mehr als 7 Prozent. Für Neubauten gilt diese Kostenausnahme nicht.",
+      },
+      {
+        q: "Werden Stellplätze in der Tiefgarage und auf dem Hof zusammengezählt?",
+        a: "Nein. Stellplätze innerhalb des Gebäudes und angrenzende Stellplätze außerhalb werden getrennt betrachtet. Hat ein neues Wohnhaus drei Stellplätze in der Tiefgarage und drei draußen, wird in keinem der beiden Bereiche die Schwelle von mehr als drei Stellplätzen überschritten.",
+      },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Ab dem 1. Januar 2027 muss ein Wohngebäude mit mehr als drei Stellplätzen mindestens die Hälfte dieser Stellplätze vorverkabeln. Die übrigen Stellplätze brauchen Leitungsinfrastruktur. Im Neubau kommt mindestens ein Ladepunkt hinzu. Eine Wallbox an jedem Stellplatz schreibt das Gesetz nicht vor. Welches Recht gilt, entscheidet der Zeitpunkt des Bauantrags, nicht die Fertigstellung und nicht das Datum der Baugenehmigung.",
+      },
+      {
+        t: "p",
+        text: "Stand: 29.12.2026. Die Änderung ist verkündetes Recht. Bundestag und Bundesrat haben das Änderungsgesetz am 10. Juli 2026 beschlossen. Ausgefertigt am 23. Juli 2026, verkündet am 28. Juli 2026 im [Bundesgesetzblatt 2026 I Nr. 226](https://www.recht.bund.de/bgbl/1/2026/226/VO.html). Artikel 7 ändert das GEIG und tritt am 1. Januar 2027 in Kraft. Heute gilt noch die [Fassung von 2021](https://www.gesetze-im-internet.de/geig/BJNR035400021.html).",
+      },
+      { t: "h2", text: "Welche GEIG-Regeln gelten für mein Vorhaben?" },
+      { t: "h3", text: "Stichtag Bauantrag: bis 31.12.2026 oder ab 01.01.2027" },
+      {
+        t: "p",
+        text: "Wurde der Bauantrag, der Antrag auf bauaufsichtliche Zustimmung oder die Bauanzeige ab dem 18. März 2021 bis einschließlich 31. Dezember 2026 gestellt, gelten die §§ 6 bis 9 in der bis dahin geltenden Fassung weiter. Für Vorhaben, die der Behörde zur Kenntnis zu geben sind, zählt der Eingang der Kenntnisgabe. Für sonstige nicht genehmigungsbedürftige, insbesondere verfahrensfreie Vorhaben zählt der Beginn der Bauausführung. Anträge vor dem 18. März 2021 fallen nicht unter das GEIG.",
+      },
+      {
+        t: "p",
+        text: "Ein Mehrfamilienhaus, dessen Bauantrag im Dezember 2026 eingeht und das 2027 gebaut wird, bleibt bei den bisherigen Schwellen: Leitungsinfrastruktur statt Vorverkabelung, im Wohnungsneubau kein vorgeschriebener Ladepunkt. Ob für eine solche Sanierung ab 2027 noch mehr als 7 Prozent oder schon mehr als 10 Prozent Kostenanteil gelten, sagt der Übergangstext nicht ausdrücklich. Ebenso wenig befreit er einen 2027 errichteten Ladepunkt von der Pflicht zum intelligenten Laden nach § 5 neuer Fassung.",
+      },
+      { t: "h3", text: "Alte und neue Anforderungen im Überblick" },
+      {
+        t: "table",
+        caption: "Wohngebäude im Vergleich. „Bis 31.12.2026“ meint die heute geltende Fassung; für Vorhaben mit Antrag bis zu diesem Tag gelten die §§ 6 bis 9 in dieser Fassung weiter.",
+        headers: ["Fall", "Bis 31.12.2026", "Ab 01.01.2027"],
+        rows: [
+          [
+            "Wohngebäude, Neubau (§ 6)",
+            "Mehr als 5 Stellplätze: jeder Stellplatz Leitungsinfrastruktur; kein Ladepunkt vorgeschrieben",
+            "Mehr als 3 Stellplätze: mindestens jeweils 50 % der barrierefreien und der nicht barrierefreien Stellplätze Vorverkabelung, übrige Leitungsinfrastruktur, mindestens 1 Ladepunkt",
+          ],
+          [
+            "Wohngebäude, größere Renovierung (§ 8)",
+            "Mehr als 10 Stellplätze: jeder Stellplatz Leitungsinfrastruktur",
+            "Mehr als 3 Stellplätze: mindestens jeweils 50 % je Gruppe Vorverkabelung, übrige Leitungsinfrastruktur; kein Ladepunkt vorgeschrieben",
+          ],
+          [
+            "Wohngebäude, Bestand ohne größere Renovierung",
+            "Keine eigene Nachrüstpflicht",
+            "Weiterhin keine eigene Nachrüstpflicht. § 10 betrifft nur Nichtwohngebäude",
+          ],
+        ],
+      },
+      {
+        t: "p",
+        text: "Ohne größere Renovierung müssen bestehende Mehrfamilienhäuser auch ab 2027 nicht nachrüsten. Davon getrennt kann ein Wohnungseigentümer nach [§ 20 Abs. 2 Nr. 2 WEG](https://www.gesetze-im-internet.de/woeigg/__20.html) angemessene Ladevorrichtungen verlangen; Mieter nach [§ 554 Abs. 1 BGB](https://www.gesetze-im-internet.de/bgb/__554.html), soweit zumutbar.",
+      },
+      { t: "h2", text: "Welche Stellplätze werden gezählt?" },
+      {
+        t: "p",
+        text: "Wohngebäude dient nach seiner Zweckbestimmung überwiegend dem Wohnen, einschließlich Wohn-, Alten- und Pflegeheimen. Stellplatz ist ab 2027 eine Fläche zum Abstellen eines Pkw oder leichten Nutzfahrzeugs der Klasse M1 oder N1 außerhalb öffentlicher Verkehrsflächen. Ausstellungs-, Verkaufs-, Werk- und Lagerräume zählen nicht. Fahrradstellplätze übernimmt die Novelle nicht ins GEIG.",
+      },
+      { t: "h3", text: "Stellplätze im Gebäude und angrenzende Stellplätze getrennt zählen" },
+      {
+        t: "p",
+        text: "Stellplätze im Gebäude und angrenzende Stellplätze werden nicht addiert. Angrenzend heißt: gleicher Eigentümer, überwiegende Nutzung durch Bewohner oder Nutzer, ab 2027 Lage auf dem Grundstück oder in unmittelbarer Nähe. Bisher war eine physische oder technische Verbindung zum Gebäude nötig.",
+      },
+      {
+        t: "p",
+        text: "Neubau mit drei Stellplätzen in der Tiefgarage und drei angrenzenden Außenstellplätzen: Beide Bereiche werden getrennt gezählt. Keiner hat mehr als drei Stellplätze. Nach § 6 neuer Fassung entsteht keine Pflicht.",
+      },
+      {
+        t: "p",
+        text: "Neubau mit vier Innen- und vier angrenzenden Außenstellplätzen: Nach dem Wortlaut von § 6 Abs. 1 und Abs. 2 neuer Fassung gelten beide Absätze. Dann wären je Bereich zwei Stellplätze vorzuverkabeln, zwei mit Leitungsinfrastruktur auszustatten und mindestens ein Ladepunkt zu errichten. Das ist die Lesart des Wortlauts, keine behördliche Entscheidung für Ihren Einzelfall.",
+      },
+      {
+        t: "p",
+        text: "Die 50 Prozent gelten getrennt für barrierefreie und für nicht barrierefreie Stellplätze. Daraus entsteht keine neue Pflicht, barrierefreie Stellplätze zu schaffen. Eine ausdrückliche Rundungsregel enthält das Gesetz nicht. Bei „mindestens 50 Prozent“ folgt das Aufrunden auf volle Stellplätze aus dem Wortlaut. Deshalb kann die Summe bei gemischten Stellplätzen höher liegen als bei gleichartigen.",
+      },
+      { t: "h3", text: "Gemischt genutzte Gebäude mit Läden oder Praxen" },
+      {
+        t: "p",
+        text: "§ 11 zu gemischt genutzten Gebäuden wurde nicht geändert. Maßgeblich ist grundsätzlich die überwiegende Nutzung. Die dort genannten Schwellen von mehr als zehn beziehungsweise mehr als fünf oder sechs Stellplätzen wurden nicht an die neuen §§ 6 bis 9 angepasst. Das Zusammenspiel ist im Text nicht klar geregelt und sollte vor dem Bauantrag gesondert geprüft werden.",
+      },
+      { t: "h2", text: "Leitungsinfrastruktur, Vorverkabelung und Ladepunkt – der Unterschied" },
+      {
+        t: "p",
+        text: "Leitungsinfrastruktur sind alle Leitungsführungen für Elektro- und Datenleitungen vom Stellplatz über den Zählpunkt bis zu den Schutzelementen, etwa Leerrohre, Kabelschutzrohre oder Kabelpritschen. Dazu gehört der Raum für Zählerplatz, intelligente Messsysteme für ein Lademanagement und die Schutzelemente. Schon bisher war das mehr als ein leeres Rohr.",
+      },
+      {
+        t: "p",
+        text: "Vorverkabelung ist die elektrische Vorbereitung für die spätere Ladeeinrichtung, einschließlich Datenübertragung, Kabel, Kabelwege und, soweit erforderlich, Stromzähler. Am Stellplatz muss ein anschlussfähiger Endpunkt da sein, etwa Anschlusskasten, Abzweigung oder einzelne Zuleitung. Montage der Wallbox und die Leitung vom Abzweig dorthin dürfen später folgen. Nicht ausreichend sind Hauptzuleitung, Stromschiene oder zentraler Verteiler ohne individuelle Abzweigung sowie reine Leerrohre. Ab 2027 reicht das Leerrohr nur noch für höchstens die Hälfte der Stellplätze.",
+      },
+      {
+        t: "p",
+        text: "Ladepunkt ist die Schnittstelle, an der zur gleichen Zeit nur ein Elektrofahrzeug geladen werden kann. Ausgenommen sind Vorrichtungen mit höchstens 3,7 kW, deren Hauptzweck nicht das Laden von Elektrofahrzeugen ist. Eine normale Haushaltssteckdose in der Tiefgarage erfüllt die Ladepunktpflicht deshalb in der Regel nicht. Eine Doppelladestation mit zwei gleichzeitig nutzbaren Anschlüssen zählt folgerichtig als zwei Ladepunkte.",
+      },
+      {
+        t: "p",
+        text: "Ladepunkte, die ab dem 1. Januar 2027 errichtet oder ersetzt werden, müssen intelligentes Laden über nichtproprietäre, diskriminierungsfreie und interoperable Kommunikationsprotokolle ermöglichen. Bidirektionales Laden schreibt das GEIG nicht vor.",
+      },
+      {
+        t: "callout",
+        text: "Ob der Stellplatz mit dem vorgeschriebenen Ladepunkt zugleich auf die 50-Prozent-Quote der Vorverkabelung angerechnet wird, sagt das Gesetz nicht ausdrücklich. Praktisch liegt es nahe, den Ladepunkt auf einen bereits vorverkabelten Stellplatz zu setzen. Das ist eine Planungsempfehlung. Die Wallbox an diesem Stellplatz ist kein zusätzlicher Stellplatz in der Bilanz.",
+      },
+      { t: "h2", text: "Wann löst eine Sanierung die GEIG-Pflichten aus?" },
+      { t: "h3", text: "Mehr als 25 Prozent der Gebäudehülle und Arbeiten am Parkplatz oder an der Elektrik" },
+      {
+        t: "p",
+        text: "Eine größere Renovierung liegt vor, wenn mehr als 25 Prozent der Oberfläche der Gebäudehülle renoviert werden. Diese Definition bleibt unverändert. Zusätzlich muss die Renovierung umfassen: bei Innenstellplätzen den Parkplatz oder die elektrische Infrastruktur des Gebäudes; bei angrenzenden Stellplätzen den Parkplatz oder die elektrische Infrastruktur des Parkplatzes. Die elektrische Infrastruktur ist im Gesetz weit gefasst.",
+      },
+      {
+        t: "p",
+        text: "Sanierung der Fassade und des Dachs, bei der mehr als 25 Prozent der Gebäudehülle renoviert werden, ohne Arbeiten an Parkplatz oder elektrischer Infrastruktur des Gebäudes: keine Pflicht nach § 8. Ebenso keine Pflicht, wenn nur genau 25 Prozent oder weniger der Gebäudehülle renoviert werden, auch wenn die Elektrik erneuert wird.",
+      },
+      {
+        t: "p",
+        text: "Greift § 8, gilt bei mehr als drei Stellplätzen die 50-Prozent-Vorverkabelung. Ein Ladepunkt ist bei der Wohngebäude-Renovierung nicht vorgeschrieben. Bisher: mehr als zehn Stellplätze und Leitungsinfrastruktur an jedem Stellplatz.",
+      },
+      { t: "h2", text: "Rechenbeispiele für Mehrfamilienhäuser mit 4, 12, 15 und 30 Stellplätzen" },
+      {
+        t: "p",
+        text: "Konstruierte Rechenbeispiele, keine ausgeführten Projekte. Reines Wohngebäude, alle Stellplätze im Gebäude, keine barrierefreien Stellplätze, keine Ausnahme, keine Quartierslösung. Sanierung: größere Renovierung mit Tiefgarage oder elektrischer Infrastruktur. Die neue Spalte gilt für Antrag oder Baubeginn ab 2027.",
+      },
+      {
+        t: "table",
+        caption: "Ladepunkt: Empfehlung, einen vorverkabelten Stellplatz zu nutzen. Die gesetzliche Anrechnung auf die 50-Prozent-Quote ist nicht ausdrücklich geregelt.",
+        headers: ["Beispiel", "Ab 01.01.2027", "Bisheriges Recht, Antrag bis 31.12.2026"],
+        rows: [
+          [
+            "Neubau, 4 Stellplätze",
+            "§ 6 n. F.: 2 Vorverkabelung + 2 Leitungsinfrastruktur + 1 Ladepunkt",
+            "Keine Pflicht, weil nicht mehr als 5 Stellplätze",
+          ],
+          [
+            "Neubau, 12 Stellplätze",
+            "§ 6 n. F.: 6 Vorverkabelung + 6 Leitungsinfrastruktur + 1 Ladepunkt",
+            "§ 6 a. F.: alle 12 mit Leitungsinfrastruktur, kein Ladepunkt vorgeschrieben",
+          ],
+          [
+            "Neubau, 30 Stellplätze",
+            "§ 6 n. F.: 15 Vorverkabelung + 15 Leitungsinfrastruktur + 1 Ladepunkt",
+            "§ 6 a. F.: alle 30 mit Leitungsinfrastruktur, kein Ladepunkt vorgeschrieben",
+          ],
+          [
+            "Größere Renovierung, Tiefgarage mit 15 Stellplätzen",
+            "§ 8 n. F.: 8 Vorverkabelung + 7 Leitungsinfrastruktur, kein Ladepunkt vorgeschrieben. 50 % von 15 = 7,5; 7 Stellplätze wären weniger als die Hälfte",
+            "§ 8 a. F.: alle 15 mit Leitungsinfrastruktur, kein Ladepunkt vorgeschrieben",
+          ],
+        ],
+      },
+      {
+        t: "p",
+        text: "Beim Neubau mit 4 Stellplätzen greift bisher keine Pflicht, weil die alte Schwelle bei mehr als fünf lag. Ab 2027 sind es 2 Vorverkabelung, 2 Leitungsinfrastruktur und 1 Ladepunkt. Bei 12 und 30 Stellplätzen war bisher jeder Stellplatz mit Leitungsinfrastruktur auszustatten, ohne Ladepunkt. Neu ist die Hälfte vorverkabelt, der Rest mit Leitungsinfrastruktur, plus ein Ladepunkt. Wer für einen Antrag ab 2027 nur Leerrohre ausschreibt, plant zu knapp.",
+      },
+      {
+        t: "p",
+        text: "Bei der Tiefgarage mit 15 Stellplätzen sind 50 Prozent 7,5. Sieben vorverkabelte Stellplätze wären weniger als die Hälfte, deshalb 8 Vorverkabelung und 7 Leitungsinfrastruktur. Ein Ladepunkt ist bei dieser Wohngebäude-Renovierung nicht vorgeschrieben. Bisher mussten alle 15 Stellplätze Leitungsinfrastruktur erhalten.",
+      },
+      {
+        t: "p",
+        text: "Weitere Sanierungsfälle: Bei 8 Stellplätzen verlangt das neue Recht 4 Vorverkabelung und 4 Leitungsinfrastruktur. Nach altem Recht bestand keine Pflicht, weil § 8 erst bei mehr als zehn Stellplätzen griff.",
+      },
+      {
+        t: "p",
+        text: "Barrierefreie Stellplätze, Neubau mit 12 Stellplätzen, davon 1 barrierefrei und 11 nicht barrierefrei: 50 Prozent von 1 ergibt 0,5, aufgerundet 1. 50 Prozent von 11 ergibt 5,5, aufgerundet 6. Ergebnis: 7 Vorverkabelung, 5 Leitungsinfrastruktur und 1 Ladepunkt. Das ist mehr als bei 12 gleichartigen Stellplätzen, weil jede Gruppe einzeln gerechnet und auf volle Stellplätze aufgerundet wird.",
+      },
+      { t: "h2", text: "Zum Vergleich: Was gilt für Nichtwohngebäude?" },
+      {
+        t: "p",
+        text: "Nichtwohngebäude ist jedes andere Gebäude. Ab 2027 greifen Neubau und größere Renovierung bei mehr als fünf Stellplätzen: 50 Prozent Vorverkabelung, Rest Leitungsinfrastruktur, mindestens ein Ladepunkt für jeden fünften Stellplatz. Bei überwiegender Büronutzung ist es ein Ladepunkt für jeden zweiten Stellplatz. Bisher lag die Neubauschwelle bei mehr als sechs: mindestens jeder dritte Stellplatz Leitungsinfrastruktur plus mindestens ein Ladepunkt.",
+      },
+      {
+        t: "p",
+        text: "Neues Nichtwohngebäude mit 10 Stellplätzen: 5 Vorverkabelung, 5 Leitungsinfrastruktur und 2 Ladepunkte; als Büro 5 Ladepunkte. Bisher bei 10 Stellplätzen: mindestens jeder dritte Stellplatz Leitungsinfrastruktur und 1 Ladepunkt. Bei 12 Stellplätzen wäre „jeder fünfte“ 2,4; eine Rundungsregel fehlt, deshalb das Beispiel mit 10.",
+      },
+      {
+        t: "p",
+        text: "Im Bestand gilt § 10 nur für Nichtwohngebäude mit mehr als 20 Stellplätzen: ab 2027 ein Ladepunkt für jeden zehnten Stellplatz oder mindestens jeweils 50 Prozent je Gruppe mit Leitungsinfrastruktur. Für Wohngebäude gibt es diese Bestandsregel nicht.",
+      },
+      { t: "h2", text: "Ausnahmen und Quartierslösungen" },
+      {
+        t: "p",
+        text: "Bei einer größeren Renovierung entfallen die Pflichten der §§ 8 bis 10, wenn die Kosten für Lade- und Leitungsinfrastruktur einen Anteil der Gesamtkosten überschreiten. Bisher mehr als 7 Prozent, ab 1. Januar 2027 mehr als 10 Prozent. Bei genau 10 Prozent greift die Ausnahme nach dem Wortlaut nicht. Für Neubauten gibt es diese Kostenausnahme nicht.",
+      },
+      {
+        t: "p",
+        text: "Hypothetisch, ohne Eurobeträge: Machen die Kosten für Lade- und Leitungsinfrastruktur 8 Prozent der Gesamtkosten einer größeren Renovierung aus, wäre nach altem Recht die Ausnahme erfüllt, nach neuem Recht nicht. Für die 10-Prozent-Prüfung sollte der Kostenvergleich dokumentiert werden.",
+      },
+      {
+        t: "p",
+        text: "Weitere Ausnahmen: öffentliche Gebäude mit bereits vergleichbaren Anforderungen nach der AFIR-Verordnung (EU) 2023/1804; isoliertes Kleinstnetz mit erheblichen Problemen für Netzbetrieb oder Netzstabilität; Gebäude der Landes- und Bündnisverteidigung. Die Ausnahme für selbst genutzte Nichtwohngebäude kleiner und mittlerer Unternehmen gilt nicht für Wohngebäude.",
+      },
+      {
+        t: "p",
+        text: "Die zusätzlichen Anforderungen an Dimensionierung und Berücksichtigung eines Lademanagements entfallen, soweit sie technisch unmöglich oder wirtschaftlich unzumutbar sind oder anderen öffentlich-rechtlichen Vorschriften widersprechen. Das befreit nicht pauschal von der Ausstattungspflicht.",
+      },
+      {
+        t: "p",
+        text: "Quartierslösungen nach § 12 bleiben unverändert. Eigentümer von Gebäuden in räumlichem Zusammenhang können schriftlich gemeinsame Leitungsinfrastruktur oder gemeinsame Ladepunkte vereinbaren. Dritte, etwa Energieversorger, können beteiligt werden. Die Vereinbarung ist der Behörde auf Verlangen vorzulegen; bei einem einzigen Eigentümer reicht eine schriftliche Dokumentation.",
+      },
+      { t: "h2", text: "Wer ist verantwortlich – Bauherr, Eigentümer oder WEG?" },
+      {
+        t: "p",
+        text: "Im Neubau trifft die Pflicht denjenigen, der das Gebäude errichtet. Bei der Renovierung den Eigentümer, bei der WEG die Gemeinschaft. Die Hausverwaltung ist kein eigener Pflichtadressat.",
+      },
+      {
+        t: "p",
+        text: "Ausführende Firmen müssen dem Eigentümer nach Abschluss der Arbeiten schriftlich oder elektronisch bestätigen, dass ihre Arbeiten dem Gesetz entsprechen. Der Eigentümer bewahrt die Unternehmererklärung mindestens fünf Jahre auf. Vorsätzliche oder leichtfertige Verstöße können mit einem Bußgeld bis zu 10.000 Euro geahndet werden. Der Höchstbetrag bleibt unverändert.",
+      },
+      { t: "h2", text: "Was die Elektroplanung vor dem Bauantrag prüfen sollte" },
+      {
+        t: "p",
+        text: "Die Vorverkabelung holt Hausanschluss, Zählerplatz und Datenleitungen früher in die Planung als ein reines Leerrohrkonzept. Wie eine [Elektroplanung](/blog/elektroplanung-was-sie-wissen-muessen) über die Leistungsphasen läuft, steht im Grundlagenartikel. Für Wohn- und Gewerbebauten planen wir die elektrische Anlage in der [BIM-Elektroplanung](/elektroplanung).",
+      },
+      { t: "h3", text: "Hausanschluss und Lastmanagement" },
+      {
+        t: "p",
+        text: "Leitungsinfrastruktur und Vorverkabelung müssen so dimensioniert sein, dass die vorgeschriebene Anzahl von Ladepunkten gleichzeitig und effizient genutzt werden kann. Bei nicht öffentlich zugänglichen Stellplätzen ist bei der Vorverkabelung die Installation eines Lademanagementsystems zu berücksichtigen. Das Gesetz schreibt nicht vor, dass sofort überall ein Lademanagement installiert sein muss.",
+      },
+      {
+        t: "p",
+        text: "Jede Ladeeinrichtung ist dem Netzbetreiber vor Inbetriebnahme mitzuteilen. Übersteigt die Summen-Bemessungsleistung 12 kVA je elektrischer Anlage, ist die vorherige Zustimmung des Netzbetreibers nötig; dieser muss sich innerhalb von zwei Monaten äußern ([§ 19 Abs. 2 NAV](https://www.gesetze-im-internet.de/nav/__19.html)).",
+      },
+      {
+        t: "ul",
+        items: [
+          "Stellplatzplan früh festlegen: innen, außen und barrierefrei getrennt markieren, Anzahl je Ausbaustufe eintragen.",
+          "Leistung des Hausanschlusses beim Netzbetreiber abfragen und Wohnungen, Wärmepumpen, Aufzüge und Laden gemeinsam bilanzieren. Trassen für den späteren Ausbau vorsehen.",
+          "Je vorverkabeltem Stellplatz eine Abzweigung und die Datenleitung für das Lastmanagement planen.",
+          "Bei Sanierung Hauptleitungen, Zähleranlage und Durchbrüche aufnehmen, bevor die Elektroarbeiten vergeben werden.",
+          "Im Neubau die Anforderungen vor dem Bauantrag in Entwurf und Ausführung festschreiben.",
+        ],
+      },
+      { t: "h3", text: "Zählerschrank nach VDE-AR-N 4100 und Messkonzept" },
+      {
+        t: "p",
+        text: "VDE-AR-N 4100 ist der nationale Standard für den Netzanschluss von Kundenanlagen in der Niederspannung. Die überarbeitete Fassung VDE-AR-N 4100:2026-04 gilt seit 6. März 2026 ([VDE FNN](https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/tar-niederspannung-vde-ar-n-4100)). Ergänzend gelten die Technischen Anschlussbedingungen des jeweiligen Netzbetreibers. Was am Zählerplatz passiert, wenn PV, Speicher oder Wallbox den Schrank in den Dauerbetrieb bringen, steht im Beitrag [PV-Anlage am Bestandsgebäude](/blog/pv-anlage-alter-zaehlerschrank-bestandsgebaeude).",
+      },
+      {
+        t: "p",
+        text: "Zum Messkonzept gehört die Festlegung, ob Ladepunkte über einzelne Wohnungszähler oder über einen eigenen Zähler für die Ladeinfrastruktur mit Unterzählern laufen. Platz für intelligente Messsysteme und Steuerung ist vorzuhalten. Die Leitungsinfrastruktur verlangt diesen Raum schon heute.",
+      },
+      { t: "h3", text: "§ 14a EnWG und Meldung beim Netzbetreiber" },
+      {
+        t: "p",
+        text: "Nicht öffentlich zugängliche Ladepunkte sind steuerbare Verbrauchseinrichtungen; nach Einbau eines intelligenten Messsystems steuert der Netzbetreiber über ein Smart-Meter-Gateway ([§ 14a EnWG](https://www.gesetze-im-internet.de/enwg_2005/__14a.html)). Laut [Bundesnetzagentur](https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html) betrifft das seit 2024 in Betrieb genommene private Wallboxen über 4,2 kW. Bei drohender Überlastung darf der Netzbetreiber temporär dimmen, bei Direktansteuerung grundsätzlich auf 4,2 kW. Haushaltsstrom bleibt unberührt.",
+      },
+      {
+        t: "p",
+        text: "Die Steuerungsvorgabe des Netzbetreibers nach § 14a ist nicht dasselbe wie das gebäudeinterne Lastmanagement am Hausanschluss. Das eine begrenzt die Netzbelastung von außen. Das andere verteilt die verfügbare Leistung im Haus auf Wohnungen, Wärmepumpen, Aufzüge und Ladepunkte.",
+      },
+      { t: "h3", text: "Leitungswege und Brandschutz in der Tiefgarage" },
+      {
+        t: "p",
+        text: "Laut Deutschem Feuerwehrverband (22. Februar 2021) widerspricht Laden mit zertifizierten Ladeeinrichtungen in einer baurechtskonformen Garage nicht dem Bauordnungsrecht; eine Sperrung für Elektroautos ist brandschutztechnisch nicht angezeigt ([Stellungnahme](https://www.feuerwehrverband.de/keine-erhoehte-brandgefahr-durch-in-tiefgaragen-abgestellte-elektrofahrzeuge/)). Maßgeblich bleibt die Garagenverordnung des Landes. Leitungswege und Abschottungen gehören in denselben Plan wie die Stellplätze.",
+      },
+      { t: "h2", text: "Häufige Fragen zum GEIG 2027" },
+      { t: "h3", text: "Ab wann gilt das neue GEIG?" },
+      {
+        t: "p",
+        text: "Die geänderten Vorschriften treten am 1. Januar 2027 in Kraft. Sie wurden bereits am 28. Juli 2026 im Bundesgesetzblatt verkündet. Wurde der Bauantrag oder die Bauanzeige bis einschließlich 31. Dezember 2026 gestellt, gelten für Neubau und größere Renovierung weiterhin die bisherigen Anforderungen der §§ 6 bis 9 GEIG. Bei verfahrensfreien Vorhaben zählt der Beginn der Bauausführung.",
+      },
+      { t: "h3", text: "Braucht ab 2027 jeder Stellplatz im Mehrfamilienhaus eine Wallbox?" },
+      {
+        t: "p",
+        text: "Nein. Bei einem neuen Wohngebäude mit mehr als drei Stellplätzen muss mindestens die Hälfte der Stellplätze vorverkabelt werden, die übrigen brauchen Leitungsinfrastruktur, etwa Leerrohre. Zusätzlich ist mindestens ein Ladepunkt vorgeschrieben. Bei einer größeren Renovierung eines Wohngebäudes gelten dieselben Vorgaben für Vorverkabelung und Leitungsinfrastruktur, ein Ladepunkt ist dort nicht vorgeschrieben.",
+      },
+      { t: "h3", text: "Muss eine WEG in einer bestehenden Tiefgarage ohne Sanierung nachrüsten?" },
+      {
+        t: "p",
+        text: "Nein. Für bestehende Wohngebäude sieht das GEIG keine allgemeine Nachrüstpflicht vor. Die Pflichten entstehen bei einer größeren Renovierung, wenn mehr als 25 Prozent der Gebäudehülle renoviert werden und die Arbeiten den Parkplatz oder die elektrische Infrastruktur umfassen. Einzelne Wohnungseigentümer können unabhängig davon nach § 20 WEG angemessene bauliche Veränderungen zum Laden verlangen.",
+      },
+      { t: "h3", text: "Wann entfällt die Pflicht bei einer Sanierung wegen zu hoher Kosten?" },
+      {
+        t: "p",
+        text: "Ab 2027 entfallen die Pflichten bei einer größeren Renovierung, wenn die Kosten für Lade- und Leitungsinfrastruktur mehr als 10 Prozent der Gesamtkosten der größeren Renovierung betragen. Bis Ende 2026 liegt diese Grenze bei mehr als 7 Prozent. Für Neubauten gilt diese Kostenausnahme nicht.",
+      },
+      { t: "h3", text: "Werden Stellplätze in der Tiefgarage und auf dem Hof zusammengezählt?" },
+      {
+        t: "p",
+        text: "Nein. Stellplätze innerhalb des Gebäudes und angrenzende Stellplätze außerhalb werden getrennt betrachtet. Hat ein neues Wohnhaus drei Stellplätze in der Tiefgarage und drei draußen, wird in keinem der beiden Bereiche die Schwelle von mehr als drei Stellplätzen überschritten.",
+      },
+      { t: "h2", text: "Stand und Quellen" },
+      {
+        t: "p",
+        text: "Stand: 29.12.2026. Dieser Beitrag erläutert den verkündeten Rechtsstand für die Planung. Er ersetzt keine Rechtsberatung im Einzelfall. Zusätzliche Anforderungen aus Landesbauordnungen, Stellplatzsatzungen oder Garagenverordnungen der Länder sind hier nicht geprüft.",
+      },
+      {
+        t: "ul",
+        items: [
+          "[GEIG, am 29.12.2026 geltende Fassung](https://www.gesetze-im-internet.de/geig/BJNR035400021.html), insbesondere [§ 6](https://www.gesetze-im-internet.de/geig/__6.html), [§ 8](https://www.gesetze-im-internet.de/geig/__8.html), [§ 14](https://www.gesetze-im-internet.de/geig/__14.html) und [§ 16](https://www.gesetze-im-internet.de/geig/__16.html)",
+          "[Änderungsgesetz vom 23.07.2026, BGBl. 2026 I Nr. 226](https://www.recht.bund.de/bgbl/1/2026/226/VO.html), Artikel 7 und 9; [Regelungstext als PDF](https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf?__blob=publicationFile)",
+          "[Richtlinie (EU) 2024/1275](https://eur-lex.europa.eu/eli/dir/2024/1275/oj/deu), Artikel 14",
+          "[GModG-Infoportal, Chronologie](https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_Chronologie.html)",
+          "[Regierungsentwurf, BT-Drs. 21/6278](https://dserver.bundestag.de/btd/21/062/2106278.pdf) und [Ausschussempfehlung, BT-Drs. 21/7009](https://dserver.bundestag.de/btd/21/070/2107009.pdf)",
+          "[§ 19 NAV](https://www.gesetze-im-internet.de/nav/__19.html), [§ 14a EnWG](https://www.gesetze-im-internet.de/enwg_2005/__14a.html), [Bundesnetzagentur zu steuerbaren Verbrauchseinrichtungen](https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html)",
+          "[§ 20 WEG](https://www.gesetze-im-internet.de/woeigg/__20.html), [§ 554 BGB](https://www.gesetze-im-internet.de/bgb/__554.html)",
+        ],
+      },
+      {
+        t: "p",
+        text: "Wenn Sie den Bauantrag für ein Mehrfamilienhaus vorbereiten oder in der Eigentümerversammlung über eine Sanierung mit Tiefgarage beschließen: Lassen Sie die Stellplatzzahl, den Hausanschluss und das Messkonzept prüfen, bevor die Ausschreibung nur Leerrohre vorsieht. [Ladeinfrastruktur für Ihr Wohngebäude planen lassen](/#contact).",
+      },
+    ],
+  },
   {
     slug: "pv-anlage-alter-zaehlerschrank-bestandsgebaeude",
     title: "PV-Anlage am Bestandsgebäude: Wann der alte Zählerschrank zum Kostentreiber wird",
@@ -380,7 +743,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/blog/${post.slug}`,
-      images: [{ url: `${baseUrl}${post.img}`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: `${baseUrl}${post.img}`, width: 1200, height: 630, alt: post.imgAlt ?? post.title }],
       type: "article",
       locale: "de_DE",
       siteName: "Mayer E-Concept",
@@ -390,7 +753,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [`${baseUrl}${post.img}`],
+      images: [{ url: `${baseUrl}${post.img}`, alt: post.imgAlt ?? post.title }],
     },
   };
 }
@@ -563,7 +926,7 @@ export default async function BlogPostPageDe({
             <div style={{ borderRadius: "0 0 12px 12px", overflow: "hidden", aspectRatio: "21/8", maxHeight: 420 }}>
               <Image
                 src={post.img}
-                alt={post.title}
+                alt={post.imgAlt ?? post.title}
                 width={1240}
                 height={420}
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
@@ -589,17 +952,17 @@ export default async function BlogPostPageDe({
           >
             <style>{`
               @media (max-width: 900px) {
-                .article-layout-de { grid-template-columns: 1fr !important; }
+                .article-layout-de { grid-template-columns: minmax(0, 1fr) !important; }
               }
             `}</style>
 
             {/* Main article */}
-            <article>
+            <article style={{ minWidth: 0, maxWidth: "100%" }}>
               {post.blocks.map((block, i) => {
                 if (block.t === "p") {
                   return (
                     <p key={i} style={{ fontFamily: "var(--font-barlow)", fontSize: "clamp(15px, 1.1vw, 17px)", lineHeight: 1.75, color: "#A9C9CC", marginBottom: 24 }}>
-                      {block.text}
+                      <RichText text={block.text} />
                     </p>
                   );
                 }
@@ -623,7 +986,7 @@ export default async function BlogPostPageDe({
                       {block.items.map((item, j) => (
                         <li key={j} style={{ fontFamily: "var(--font-barlow)", fontSize: "clamp(14px, 1.05vw, 16px)", lineHeight: 1.65, color: "#A9C9CC", paddingLeft: 24, marginBottom: 10, position: "relative" }}>
                           <span style={{ position: "absolute", left: 0, top: "0.55em", width: 6, height: 6, borderRadius: "50%", background: "#5AC9D4", display: "inline-block" }} />
-                          {item}
+                          <RichText text={item} />
                         </li>
                       ))}
                     </ul>
@@ -633,9 +996,79 @@ export default async function BlogPostPageDe({
                   return (
                     <div key={i} style={{ background: "rgba(143,224,232,0.07)", borderLeft: "3px solid #8FE0E8", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 24, marginTop: 8 }}>
                       <p style={{ fontFamily: "var(--font-barlow)", fontSize: "clamp(14px, 1.05vw, 16px)", lineHeight: 1.65, color: "#8FE0E8", fontStyle: "italic", margin: 0 }}>
-                        {block.text}
+                        <RichText text={block.text} />
                       </p>
                     </div>
+                  );
+                }
+                if (block.t === "table") {
+                  return (
+                    <figure key={i} style={{ margin: "0 0 28px", maxWidth: "100%", overflowX: "auto" }}>
+                      <table
+                        style={{
+                          width: "100%",
+                          minWidth: 560,
+                          borderCollapse: "collapse",
+                          fontFamily: "var(--font-barlow)",
+                          fontSize: "clamp(13px, 1vw, 15px)",
+                          lineHeight: 1.5,
+                          color: "#A9C9CC",
+                        }}
+                      >
+                        <thead>
+                          <tr>
+                            {block.headers.map((header) => (
+                              <th
+                                key={header}
+                                style={{
+                                  textAlign: "left",
+                                  padding: "10px 12px",
+                                  borderBottom: "1px solid rgba(143,224,232,0.28)",
+                                  color: "#F2FBFC",
+                                  fontWeight: 700,
+                                  verticalAlign: "bottom",
+                                }}
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {block.rows.map((row, ri) => (
+                            <tr key={ri}>
+                              {row.map((cell, ci) => (
+                                <td
+                                  key={ci}
+                                  style={{
+                                    padding: "10px 12px",
+                                    borderBottom: "1px solid rgba(143,224,232,0.12)",
+                                    verticalAlign: "top",
+                                    color: ci === 0 ? "#F2FBFC" : "#A9C9CC",
+                                    fontWeight: ci === 0 ? 700 : 400,
+                                  }}
+                                >
+                                  <RichText text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      {block.caption ? (
+                        <figcaption
+                          style={{
+                            fontFamily: "var(--font-barlow)",
+                            fontSize: 13,
+                            lineHeight: 1.5,
+                            color: "#7FA2A6",
+                            marginTop: 10,
+                          }}
+                        >
+                          <RichText text={block.caption} />
+                        </figcaption>
+                      ) : null}
+                    </figure>
                   );
                 }
                 return null;
@@ -690,7 +1123,7 @@ export default async function BlogPostPageDe({
                       <Link key={r.slug} href={`/blog/${r.slug}`} style={{ textDecoration: "none" }}>
                         <div style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 12, alignItems: "start" }}>
                           <div style={{ borderRadius: 6, overflow: "hidden", aspectRatio: "1", flexShrink: 0 }}>
-                            <Image src={r.img} alt={r.title} width={72} height={72} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                            <Image src={r.img} alt={r.imgAlt ?? r.title} width={72} height={72} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                           </div>
                           <div>
                             <p style={{ fontFamily: "var(--font-barlow)", fontSize: 13, fontWeight: 700, color: "#F2FBFC", lineHeight: 1.35, margin: "0 0 4px" }}>{r.title}</p>

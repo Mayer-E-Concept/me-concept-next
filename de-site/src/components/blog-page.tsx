@@ -3,7 +3,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionDivider } from "@/components/section-divider";
 
-export const DE_POSTS = [
+type DePostCard = {
+  slug: string;
+  title: string;
+  date: string;
+  category: string;
+  excerpt: string;
+  img: string;
+  imgAlt?: string;
+  readMin: number;
+};
+
+export const DE_POSTS: DePostCard[] = [
+  {
+    slug: "geig-2027-mehrfamilienhaus-stellplaetze",
+    title: "GEIG 2027 im Mehrfamilienhaus: Wie viele Stellplätze bei Neubau und Sanierung vorbereitet werden müssen",
+    date: "29. Dezember 2026",
+    category: "Praxis",
+    excerpt:
+      "GEIG 2027: Ab vier Stellplätzen müssen Wohnhäuser Ladeinfrastruktur vorbereiten. Rechenbeispiele für Neubau und Sanierung im Mehrfamilienhaus.",
+    img: "/uploads/geig-tiefgarage-wallbox-foto.jpg",
+    imgAlt:
+      "Tiefgarage eines Mehrfamilienhauses mit Wallboxen, Kabeltrasse und vorbereiteten Stellplätzen",
+    readMin: 11,
+  },
   {
     slug: "pv-anlage-alter-zaehlerschrank-bestandsgebaeude",
     title: "PV-Anlage am Bestandsgebäude: Wann der alte Zählerschrank zum Kostentreiber wird",
@@ -195,7 +218,7 @@ export function BlogPageDe() {
                 <div style={{ aspectRatio: "16/9", overflow: "hidden" }}>
                   <Image
                     src={post.img}
-                    alt={post.title}
+                    alt={post.imgAlt ?? post.title}
                     width={600}
                     height={340}
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
