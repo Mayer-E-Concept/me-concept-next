@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Schemă monofilară de principiu pentru un amplasament e-MOVE RO</title>
+  <desc id="desc">Schemă de principiu, nu un proiect real: rețea, punct de delimitare, post de transformare, tablou general, puncte de încărcare, fotovoltaice și stocare, cu contoare separate.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C4244"/>
+      <stop offset="1" stop-color="#17605F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="80" y="70" fill="#F2FBFC" font-family="Arial, sans-serif" font-size="32" font-weight="700">Schemă monofilară de principiu — amplasament e-MOVE RO</text>
+  <text x="80" y="108" fill="#A9C9CC" font-family="Arial, sans-serif" font-size="18">Exemplu schematic, nu un proiect executat. Conturile, puterile și limitele de proprietate se stabilesc pe ATR-ul locației.</text>
+
+  <g fill="none" stroke="#8FE0E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="80" y="180" width="180" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="340" y="180" width="220" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="640" y="180" width="200" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="920" y="180" width="220" height="90" rx="8" fill="#0F4A4B"/>
+    <path d="M260 225H340"/>
+    <path d="M560 225H640"/>
+    <path d="M840 225H920"/>
+    <path d="M1030 270V360"/>
+    <path d="M1030 360H280"/>
+    <path d="M1030 360H1280"/>
+    <path d="M280 360V430"/>
+    <path d="M620 360V430"/>
+    <path d="M960 360V430"/>
+    <path d="M1280 360V430"/>
+    <rect x="170" y="430" width="220" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="510" y="430" width="220" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="850" y="430" width="220" height="90" rx="8" fill="#0F4A4B"/>
+    <rect x="1170" y="430" width="220" height="90" rx="8" fill="#0F4A4B"/>
+  </g>
+
+  <g fill="#8FE0E8" font-family="Arial, sans-serif" font-size="16" font-weight="700">
+    <circle cx="300" cy="225" r="16" fill="#072327" stroke="#8FE0E8" stroke-width="3"/>
+    <text x="293" y="231">C1</text>
+    <circle cx="280" cy="400" r="16" fill="#072327" stroke="#8FE0E8" stroke-width="3"/>
+    <text x="273" y="406">C2</text>
+    <circle cx="620" cy="400" r="16" fill="#072327" stroke="#8FE0E8" stroke-width="3"/>
+    <text x="613" y="406">C3</text>
+    <circle cx="960" cy="400" r="16" fill="#072327" stroke="#8FE0E8" stroke-width="3"/>
+    <text x="953" y="406">C4</text>
+  </g>
+
+  <g fill="#F2FBFC" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="170" y="232">Rețea OD</text>
+    <text x="450" y="222">Punct de</text>
+    <text x="450" y="246">delimitare</text>
+    <text x="740" y="232">Post trafo</text>
+    <text x="1030" y="232">Tablou general</text>
+    <text x="280" y="482">Încărcare</text>
+    <text x="620" y="482">Fotovoltaice</text>
+    <text x="960" y="482">Stocare</text>
+    <text x="1280" y="482">Alți consumatori</text>
+  </g>
+
+  <g fill="#A9C9CC" font-family="Arial, sans-serif" font-size="16">
+    <text x="80" y="580">C1 — contor de decontare la punctul de delimitare. Aici se vede dacă amplasamentul injectează în rețea.</text>
+    <text x="80" y="612">C2 — contor pe circuitul de încărcare. C3 — contor pe producția nouă. C4 — contor pe stocare.</text>
+    <text x="80" y="644">În SM2 și SM3, producția existentă care nu se poate contoriza separat nu se extinde în proiect.</text>
+    <text x="80" y="676">Ce rămâne în amonte de punctul de delimitare, spre rețea, nu este cheltuială eligibilă a solicitantului.</text>
+    <text x="80" y="708">Limitarea automată a puterii stă între tabloul general și punctele de încărcare, când puterea instalată depășește puterea aprobată.</text>
+    <text x="80" y="760" fill="#8FE0E8">Recomandare de proiectare ME-CONCEPT. Schema monofilară nu este anexă obligatorie la depunere; valorile din ea trebuie să coincidă cu analiza de oportunitate, ATR-ul și bugetul.</text>
+  </g>
+</svg>
