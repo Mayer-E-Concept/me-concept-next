@@ -172,3 +172,8 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Adresa de e-mail protejată (ProtectedEmail): „@” doar din CSS, nu în HTML */
+.pe-at::after {
+  content: "@";
+}

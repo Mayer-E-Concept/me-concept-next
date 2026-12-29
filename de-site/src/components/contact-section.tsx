@@ -3,6 +3,8 @@ import { useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { SectionDivider } from "@/components/section-divider";
+import { ProtectedEmail } from "@/components/protected-email";
+import { contactEmail } from "@/lib/contact-email";
 const AppointmentCalendar = dynamic(
   () => import("@/components/appointment-calendar").then((m) => m.AppointmentCalendar),
   { ssr: false, loading: () => <div style={{ minHeight: 400 }} /> }
@@ -53,7 +55,7 @@ export function ContactSectionDe() {
       setSubmitted(true);
     } catch {
       setApiError(
-        "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an contact@me-concept.ro."
+        "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an " + contactEmail() + "."
       );
     } finally {
       setLoading(false);
@@ -174,14 +176,16 @@ export function ContactSectionDe() {
             {[
               { label: "Adresse", value: "Strada Măslinului nr. 9, Sibiu" },
               { label: "Telefon", value: "+40 752 129 500", href: "tel:+40752129500" },
-              { label: "E-Mail", value: "contact@me-concept.ro", href: "mailto:contact@me-concept.ro" },
+              { label: "E-Mail", value: "", email: true },
               { label: "Öffnungszeiten", value: "Montag–Freitag, 09:00–18:00 Uhr" },
-            ].map(({ label, value, href }) => (
+            ].map(({ label, value, href, email }) => (
               <div key={label}>
                 <div style={{ fontFamily: "var(--font-plex-mono)", fontSize: "11px", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", color: "#8FE0E8", marginBottom: 4 }}>
                   {label}
                 </div>
-                {href ? (
+                {email ? (
+                  <ProtectedEmail style={{ fontFamily: "var(--font-barlow)", fontSize: 15, color: "#F2FBFC", textDecoration: "none" }} />
+                ) : href ? (
                   <a href={href} style={{ fontFamily: "var(--font-barlow)", fontSize: 15, color: "#F2FBFC", textDecoration: "none" }}>
                     {value}
                   </a>

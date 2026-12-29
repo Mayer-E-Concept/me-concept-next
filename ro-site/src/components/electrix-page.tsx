@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { ProtectedEmail } from "@/components/protected-email";
+import { contactEmail } from "@/lib/contact-email";
 import Image from "next/image";
 import {
   Tag,
@@ -161,7 +163,7 @@ export function ElecTriXPage() {
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);
     } catch {
-      setApiError("Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne direct la contact@me-concept.ro.");
+      setApiError("Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne direct la " + contactEmail() + ".");
     } finally {
       setLoading(false);
     }
@@ -580,7 +582,7 @@ export function ElecTriXPage() {
               Versiunea trial gratuită este disponibilă mai sus pentru descărcare directă. Pentru o
               demonstrație, achiziționarea unei licențe sau întrebări generale răspundem în 24 de ore
               lucrătoare — sau scrieți-ne direct la{" "}
-              <a href="mailto:contact@me-concept.ro" style={{ color: "#8FE0E8" }}>contact@me-concept.ro</a>.
+              <ProtectedEmail style={{ color: "#8FE0E8" }} />.
             </p>
             <p style={{ fontFamily: "var(--font-barlow)", fontSize: 13.5, lineHeight: 1.6, color: "#7FA2A6" }}>
               Compatibil cu Autodesk Revit 2025 și 2026 · interfață EN / DE / RO

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProtectedEmail } from "@/components/protected-email";
 import { openCookieSettings } from "@/components/cookie-consent";
 import { ArrowUp } from "lucide-react";
 
@@ -140,14 +141,7 @@ export function SiteFooter() {
               comerciale. Certificare ISO 9001:2015. Sibiu & Germania.
             </p>
             <div style={{ fontFamily: "var(--font-barlow)", fontSize: 13, color: "rgba(169,201,204,0.50)" }}>
-              <a
-                href="mailto:contact@me-concept.ro"
-                style={{ color: "rgba(169,201,204,0.50)", textDecoration: "none" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#8FE0E8")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(169,201,204,0.50)")}
-              >
-                contact@me-concept.ro
-              </a>
+              <ProtectedEmail style={{ color: "rgba(169,201,204,0.50)", textDecoration: "none" }} hoverColor="#8FE0E8" />
             </div>
           </div>
 

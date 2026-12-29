@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { withProtectedEmail } from "@/components/protected-email-text";
 import { SiteHeaderDe } from "@/components/site-header";
 import { SiteFooterDe } from "@/components/site-footer";
 
@@ -23,6 +24,8 @@ interface LegalPageDeProps {
   backLabel?: string;
   contactLabel?: string;
 }
+
+const LINK = { color: "#8FE0E8", textDecoration: "none" };
 
 export function LegalPageDe({
   title,
@@ -125,7 +128,7 @@ export function LegalPageDe({
                     }}
                   >
                     {section.content.map((item, j) => (
-                      <li key={j}>{item}</li>
+                      <li key={j}>{withProtectedEmail(item, LINK)}</li>
                     ))}
                   </ul>
                 ) : (
@@ -137,7 +140,7 @@ export function LegalPageDe({
                       color: "#A9C9CC",
                     }}
                   >
-                    {section.content}
+                    {withProtectedEmail(section.content, LINK)}
                   </p>
                 )}
                 {section.subsections?.map((sub, j) => (
@@ -162,7 +165,7 @@ export function LegalPageDe({
                         color: "#A9C9CC",
                       }}
                     >
-                      {sub.content}
+                      {withProtectedEmail(sub.content, LINK)}
                     </p>
                   </div>
                 ))}
@@ -206,7 +209,7 @@ export function LegalPageDe({
                   <span>{contactInfo.address}</span>
                   <span>{contactInfo.country}</span>
                   <a href={contactInfo.website} style={{ color: "#8FE0E8", textDecoration: "none" }}>{contactInfo.website}</a>
-                  <a href={`mailto:${contactInfo.email}`} style={{ color: "#8FE0E8", textDecoration: "none" }}>{contactInfo.email}</a>
+                  {withProtectedEmail(contactInfo.email, LINK)}
                   {contactInfo.phone && <span>{contactInfo.phone}</span>}
                 </div>
               </section>
